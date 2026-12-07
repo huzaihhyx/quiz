@@ -38,7 +38,7 @@ li{margin:4px 0;line-height:1.6}
 <body>
 <h1>📊 基本面分析 · Skill工具箱</h1>
 <div class="sub">七件套 · 2026-10-25 · 对YY说话的版本</div>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -261,6 +261,55 @@ li{margin:4px 0;line-height:1.6}
 <div id="bk-wish" style="display:none"></div>
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
+<div id="tab-short" style="display:none">
+<div class="sub">《卖空的艺术》(斯泰利) 六大支柱实操 · 三道漏斗 · 261207版</div>
+
+<div class="grid">
+  <div class="stat"><div class="n">6</div><div class="l">大支柱</div></div>
+  <div class="stat"><div class="n">3道</div><div class="l">筛选漏斗</div></div>
+  <div class="stat"><div class="n">10家</div><div class="l">历史样本验证完</div></div>
+  <div class="stat"><div class="n">全市场</div><div class="l">最新季扫描已派工</div></div>
+</div>
+
+<div class="card">
+  <h2>📖 六步实操是什么（书的六大支柱）</h2>
+  <ol>
+    <li><b>①找主意</b>——空头净额(借来卖还没还的股占流通盘比例)3-5%=最佳甜区，&gt;15%=轧空风险禁入</li>
+    <li><b>②资产负债表剖析</b>——应收账款/存货增速远超销售增速=最可靠警报（我们实测的剪刀差就这条）</li>
+    <li><b>③损益表质量</b>——利润里一次性收益(卖楼/退税)占多少+稀释重算EPS(每股收益)，利润有几分是真赚的</li>
+    <li><b>④三组比率</b>——市盈率/市销率/市净率拿去跟同行比，全行业都贵=行业逻辑，只有它贵=公司问题</li>
+    <li><b>⑤现金流</b>——利润再漂亮，经营现金流连年为负、靠融资输血续命=红灯</li>
+    <li><b>⑥委托书查贪婪</b>——天价降落伞(高管离职补偿)/公司借钱给高管/亲戚关系网，纯人工细读，抓欺诈最灵</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>⏬ 三道漏斗（六步实操压成的流水线）<span class="tag t3">效率最高顺序</span></h2>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;color:#c9d6ee">
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>第一道·全机器</b><br><span style="color:#8fa3bf">几千家→几十家</span></td><td style="padding:6px;border-bottom:1px solid #22304d">
+      硬条件缺一不可：①剪刀差=应收或存货同比−销售同比≥+30个百分点 ②销售同比≤+5% ③经营现金流为负或恶化&gt;50%。<br>
+      空头净额<b>只加分不淘汰</b>：3-5%排最前·&gt;15%标轧空风险·查不到保留。<br>
+      <i>对应支柱②⑤①·机器秒级。全市场最新一季扫描已派QQ5会话执行。</i></td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>第二道·机器粗筛+人工对比</b><br><span style="color:#8fa3bf">几十家→十几家</span></td><td style="padding:6px;border-bottom:1px solid #22304d">
+      一次性收入粗扫(利润全靠卖楼/退税=标红·支柱③)+三组比率同行对比(支柱④)。</td></tr>
+    <tr><td style="padding:6px"><b>第三道·人工细读</b><br><span style="color:#8fa3bf">最后十几家逐个抠</span></td><td style="padding:6px">
+      委托书查贪婪(支柱⑥)+逐家细读全部材料，机器不越界。每道做完必须辅工独立会审·审过才准进下一道。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🧪 10家历史样本验证（裸第一道条件的真实胜率）</h2>
+  <p>命中三硬条件的10家历史样本，财报公布后100个交易日：跌4家(Peloton -42.1%·Wayfair -52.5%·Carvana -38.5%·CVGI -40.3%)·涨6家(Crocs +119.2%等)。</p>
+  <p><b>结论</b>：裸条件胜率只有四成——跌的全是"坏数字+行业逻辑同时塌"，涨的被疫情放水/品牌翻红救活。所以完整方法=报表排雷(第一道)+下季确认+行业/大盘时序(第三道)，三层缺一不可，这就是书里说的"时机选择死"。</p>
+</div>
+
+<div class="card">
+  <h2>🗂 现役件与档案</h2>
+  <p>七家验证表 + 全市场扫描任务书v02(已派QQ5执行) + 十本做空书精读总结，全在投研区 35-投研 目录。</p>
+  <p style="color:#5a6b85;font-size:11px">数据源：SEC XBRL(美国证监会披露接口)+Nasdaq API · 不构成投资建议 · 261207建</p>
+</div>
+</div>
+
 <script>
 function sw(t){
   document.getElementById('tab-tool').style.display = t==='tool'?'':'none';
@@ -273,6 +322,8 @@ function sw(t){
   document.getElementById('tb-skill').className = 'tab'+(t==='skill'?' on':'');
   document.getElementById('tab-books').style.display = t==='books'?'':'none';
   document.getElementById('tb-books').className = 'tab'+(t==='books'?' on':'');
+  document.getElementById('tab-short').style.display = t==='short'?'':'none';
+  document.getElementById('tb-short').className = 'tab'+(t==='short'?' on':'');
   if(t==='yaocai') loadY();
   if(t==='books') loadBooks();
   if(history.replaceState) history.replaceState(null,'','#'+t);
