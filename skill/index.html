@@ -265,7 +265,7 @@ li{margin:4px 0;line-height:1.6}
 <div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read")">📖 读书线标准件</div></div>
 <div id="std-read">
 <div class="card"><h2>🧱 读书线标准件·现役清单</h2><div id="st_upd" style="color:#8fa3bf;font-size:12px">加载中…</div>
-<table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>标准件</th><th>现役版本</th><th>md5</th><th>功能</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
+<table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>名字</th><th>版本</th><th>干嘛的</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
 </div>
 <div id="tab-short" style="display:none">
 <div class="sub">做空工具箱 · 一书一摊 · 点书名进各书方法页 · 261207版</div>
@@ -357,7 +357,7 @@ function swst(t){
 function loadStd(){
   fetch('readingline_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
     document.getElementById('st_upd').textContent='更新: '+d['更新时间']+' · 现役 '+d['件数']+' 件 · 来源: '+d['来源'];
-    let h='';(d['标准件']||[]).forEach(s=>{h+='<tr><td>'+s['件名']+'</td><td>'+s['版本']+'</td><td>'+s['md5']+'</td><td>'+s['功能']+'</td></tr>';});
+    let h='';(d['标准件']||[]).forEach(s=>{h+='<tr><td>'+s['名字']+'</td><td>'+s['版本']+'</td><td>'+s['干嘛的']+'</td></tr>';});
     document.getElementById('st_body').innerHTML=h;
   }).catch(e=>{document.getElementById('st_upd').textContent='加载失败: '+e;});
 }
