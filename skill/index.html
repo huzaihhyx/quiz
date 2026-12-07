@@ -262,7 +262,9 @@ li{margin:4px 0;line-height:1.6}
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
 <div id="tab-short" style="display:none">
-<div class="sub">《卖空的艺术》(斯泰利) 六大支柱实操 · 三道漏斗 · 261207版</div>
+<div class="sub">做空工具箱 · 一书一摊 · 点书名进各书方法页 · 261207版</div>
+<div class="tabbar"><div class="tab on" id="tbs-art" onclick="sws('art')">📕 卖空的艺术·斯泰利</div><div class="tab" id="tbs-more" onclick="sws('more')">➕ 后续新书（待读后挂入）</div></div>
+<div id="shs-art">
 
 <div class="grid">
   <div class="stat"><div class="n">6</div><div class="l">大支柱</div></div>
@@ -309,6 +311,13 @@ li{margin:4px 0;line-height:1.6}
   <p style="color:#5a6b85;font-size:11px">数据源：SEC XBRL(美国证监会披露接口)+Nasdaq API · 不构成投资建议 · 261207建</p>
 </div>
 </div>
+<div id="shs-more" style="display:none">
+<div class="card"><h2>📚 书架（做空线已读十本）</h2>
+  <p>已精读完十本：大空头·刘易斯 / 史上最伟大的交易·祖克曼 / 做空最危险的交易 / 卖空的艺术·斯泰利 / 如何在卖空中获利 / 一本书读懂卖空交易 / 以交易为生2·埃尔德 / 大熊市·罗斯查尔德 / 对冲基金奇才·施瓦格 / 富可敌国·马拉比。</p>
+  <p>每本读完蒸馏出可机器跑的方法后，会在上面书名栏各挂一摊（同《卖空的艺术》格式：支柱→漏斗→样本验证→全市场扫描）。</p>
+  <p style="color:#5a6b85;font-size:11px">十本精读总结已落档：hhyxL/30-39-TY-research/35-投研/做空十本_逐本精读总结_261207/</p></div>
+</div>
+</div>
 
 <script>
 function sw(t){
@@ -324,9 +333,14 @@ function sw(t){
   document.getElementById('tb-books').className = 'tab'+(t==='books'?' on':'');
   document.getElementById('tab-short').style.display = t==='short'?'':'none';
   document.getElementById('tb-short').className = 'tab'+(t==='short'?' on':'');
+  if(t==='short' && !window._swsInit){window._swsInit=1;sws('art');}
   if(t==='yaocai') loadY();
   if(t==='books') loadBooks();
   if(history.replaceState) history.replaceState(null,'','#'+t);
+}
+function sws(t){
+  ['art','more'].forEach(x=>{document.getElementById('shs-'+x).style.display=x===t?'':'none';document.getElementById('tbs-'+x).className='tab'+(x===t?' on':'');});
+  if(history.replaceState) history.replaceState(null,'','#short-'+t);
 }
 const F = n => (n===undefined||n===null)?'-':n;
 function loadY(){
