@@ -38,7 +38,7 @@ li{margin:4px 0;line-height:1.6}
 <body>
 <h1>📊 基本面分析 · Skill工具箱</h1>
 <div class="sub">七件套 · 2026-10-25 · 对YY说话的版本</div>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -261,6 +261,12 @@ li{margin:4px 0;line-height:1.6}
 <div id="bk-wish" style="display:none"></div>
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
+<div id="tab-std" style="display:none">
+<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read")">📖 读书线标准件</div></div>
+<div id="std-read">
+<div class="card"><h2>🧱 读书线标准件·现役清单</h2><div id="st_upd" style="color:#8fa3bf;font-size:12px">加载中…</div>
+<table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>标准件</th><th>现役版本</th><th>md5</th><th>功能</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
+</div>
 <div id="tab-short" style="display:none">
 <div class="sub">做空工具箱 · 一书一摊 · 点书名进各书方法页 · 261207版</div>
 <div class="tabbar"><div class="tab on" id="tbs-art" onclick="sws('art')">📕 卖空的艺术·斯泰利</div><div class="tab" id="tbs-more" onclick="sws('more')">➕ 后续新书（待读后挂入）</div></div>
@@ -333,6 +339,9 @@ function sw(t){
   document.getElementById('tb-books').className = 'tab'+(t==='books'?' on':'');
   document.getElementById('tab-short').style.display = t==='short'?'':'none';
   document.getElementById('tb-short').className = 'tab'+(t==='short'?' on':'');
+  document.getElementById('tab-std').style.display = t==='std'?'':'none';
+  document.getElementById('tb-std').className = 'tab'+(t==='std'?' on':'');
+  if(t==='std' && !window._stInit){window._stInit=1;swst('read');}
   if(t==='short' && !window._swsInit){window._swsInit=1;sws('art');}
   if(t==='yaocai') loadY();
   if(t==='books') loadBooks();
@@ -341,6 +350,16 @@ function sw(t){
 function sws(t){
   ['art','more'].forEach(x=>{document.getElementById('shs-'+x).style.display=x===t?'':'none';document.getElementById('tbs-'+x).className='tab'+(x===t?' on':'');});
   if(history.replaceState) history.replaceState(null,'','#short-'+t);
+}
+function swst(t){
+  if(t==='read') loadStd();
+}
+function loadStd(){
+  fetch('readingline_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+    document.getElementById('st_upd').textContent='更新: '+d['更新时间']+' · 现役 '+d['件数']+' 件 · 来源: '+d['来源'];
+    let h='';(d['标准件']||[]).forEach(s=>{h+='<tr><td>'+s['件名']+'</td><td>'+s['版本']+'</td><td>'+s['md5']+'</td><td>'+s['功能']+'</td></tr>';});
+    document.getElementById('st_body').innerHTML=h;
+  }).catch(e=>{document.getElementById('st_upd').textContent='加载失败: '+e;});
 }
 const F = n => (n===undefined||n===null)?'-':n;
 function loadY(){
