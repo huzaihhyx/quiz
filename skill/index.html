@@ -301,7 +301,7 @@ function gwL2(gid){
  var G=GWEN.groups.filter(function(g){return g.id===gid})[0];
  var h='<div class="sub">'+G.name+' · '+G.desc+' · 点人进个人页</div>';
  GWEN.members.filter(function(m){return m.g===gid}).forEach(function(m,idx,arr){
-  h+='<div class="card" style="cursor:pointer" onclick="gwL3('+idx+')"><h2>'+m.emoji+' '+m.n+'</h2>'+(m.img?'<img onclick=&quot;gwZoom(this)&quot; data-u=&quot;'+m.img+'&quot; style="cursor:zoom-in;width:72px;height:72px;border-radius:10px;object-fit:cover;float:left;margin:0 12px 4px 0;border:1px solid #2a3a55">':'')+'<p class="bio">'+m.bio+'</p><div style="clear:both"></div><p style="color:'+G.color+'">看他/她的书和观点 →</p></div>';
+  h+='<div class="card" style="cursor:pointer" onclick="gwL3('+idx+')"><h2>'+m.emoji+' '+m.n+'</h2>'+(m.img?'<img src="'+m.img+'" onclick=&quot;gwZoom(this)&quot; data-u=&quot;'+m.img+'&quot; style="cursor:zoom-in;width:72px;height:72px;border-radius:10px;object-fit:cover;float:left;margin:0 12px 4px 0;border:1px solid #2a3a55">':'')+'<p class="bio">'+m.bio+'</p><div style="clear:both"></div><p style="color:'+G.color+'">看他/她的书和观点 →</p></div>';
  });
  document.getElementById('gw-l2').innerHTML=h;
  document.getElementById('gw-l1').style.display='none';
@@ -318,7 +318,7 @@ function gwL3(idx){
  var list=GWEN.members.filter(function(m){return m.g==='psy'});
  var m=list[idx]; gwCur=idx;
  var h='<div class="sub">'+m.emoji+' '+m.n+' · 个人页</div>';
- h+='<div class="card">'+(m.img?'<img onclick=&quot;gwZoom(this)&quot; data-u=&quot;'+m.img+'&quot; style="cursor:zoom-in;width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">':'')+'<h2>'+m.n+'</h2><p class="bio">'+m.bio+'</p><div style="clear:both"></div><ul>';
+ h+='<div class="card">'+(m.img?'<img src="'+m.img+'" onclick=&quot;gwZoom(this)&quot; data-u=&quot;'+m.img+'&quot; style="cursor:zoom-in;width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">':'')+'<h2>'+m.n+'</h2><p class="bio">'+m.bio+'</p><div style="clear:both"></div><ul>';
  m.pts.forEach(function(p){h+='<li><b>'+p[0]+'</b>——'+p[1]+'</li>'});
  h+='</ul></div>';
  document.getElementById('gw-l3').innerHTML=h;
