@@ -251,7 +251,7 @@ li{margin:4px 0;line-height:1.6}
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">新公司做完详细诊断后由build_tijian.py重跑生成自动挂入 · 不构成投资建议</div>
 </div>
 <div id="tab-guwen" style="display:none">
-<div id="gw-l1"></div>
+<div id="gw-lightbox" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out"><img id="gw-lightbox-img" style="max-width:92vw;max-height:92vh;border-radius:12px"></div><div id="gw-l1"></div>
 <div id="gw-l2" style="display:none"></div>
 <div id="gw-l3" style="display:none"></div>
 </div>
@@ -287,6 +287,7 @@ var GWEN = {
    pts:[['当前状态','信源坏件期间，问他任何问题都等于逼人编造；修复重读后升版v02回填。']]}
  ]
 };
+function gwZoom(e,u){e.stopPropagation();document.getElementById('gw-lightbox-img').src=u;document.getElementById('gw-lightbox').style.display='flex';}
 function gwRender(){
  var l1='', G;
  for(var i=0;i<GWEN.groups.length;i++){G=GWEN.groups[i];
@@ -300,7 +301,7 @@ function gwL2(gid){
  var G=GWEN.groups.filter(function(g){return g.id===gid})[0];
  var h='<div class="sub">'+G.name+' · '+G.desc+' · 点人进个人页</div>';
  GWEN.members.filter(function(m){return m.g===gid}).forEach(function(m,idx,arr){
-  h+='<div class="card" style="cursor:pointer" onclick="gwL3('+idx+')"><h2>'+m.emoji+' '+m.n+'</h2>'+(m.img?'<img src="'+m.img+'" style="width:72px;height:72px;border-radius:10px;object-fit:cover;float:left;margin:0 12px 4px 0;border:1px solid #2a3a55">':'')+'<p class="bio">'+m.bio+'</p><div style="clear:both"></div><p style="color:'+G.color+'">看他/她的书和观点 →</p></div>';
+  h+='<div class="card" style="cursor:pointer" onclick="gwL3('+idx+')"><h2>'+m.emoji+' '+m.n+'</h2>'+(m.img?'<img onclick=&quot;gwZoom(event,\''+m.img+'\')&quot; style="cursor:zoom-in;width:72px;height:72px;border-radius:10px;object-fit:cover;float:left;margin:0 12px 4px 0;border:1px solid #2a3a55">':'')+'<p class="bio">'+m.bio+'</p><div style="clear:both"></div><p style="color:'+G.color+'">看他/她的书和观点 →</p></div>';
  });
  document.getElementById('gw-l2').innerHTML=h;
  document.getElementById('gw-l1').style.display='none';
@@ -317,7 +318,7 @@ function gwL3(idx){
  var list=GWEN.members.filter(function(m){return m.g==='psy'});
  var m=list[idx]; gwCur=idx;
  var h='<div class="sub">'+m.emoji+' '+m.n+' · 个人页</div>';
- h+='<div class="card">'+(m.img?'<img src="'+m.img+'" style="width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">':'')+'<h2>'+m.n+'</h2><p class="bio">'+m.bio+'</p><div style="clear:both"></div><ul>';
+ h+='<div class="card">'+(m.img?'<img onclick=&quot;gwZoom(event,\''+m.img+'\')&quot; style="cursor:zoom-in;width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">':'')+'<h2>'+m.n+'</h2><p class="bio">'+m.bio+'</p><div style="clear:both"></div><ul>';
  m.pts.forEach(function(p){h+='<li><b>'+p[0]+'</b>——'+p[1]+'</li>'});
  h+='</ul></div>';
  document.getElementById('gw-l3').innerHTML=h;
