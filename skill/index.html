@@ -287,7 +287,7 @@ var GWEN = {
    pts:[['当前状态','信源坏件期间，问他任何问题都等于逼人编造；修复重读后升版v02回填。']]}
  ]
 };
-function gwZoom(el){event.stopPropagation();document.getElementById('gw-lightbox-img').src=el.getAttribute('data-u');document.getElementById('gw-lightbox').style.display='flex';}
+function gwZoom(el){var lb=document.getElementById('gw-lightbox');document.getElementById('gw-lightbox-img').src=el.getAttribute('data-u');lb.style.display='flex';lb.style.opacity='1';event&&event.stopPropagation&&event.stopPropagation();}
 function gwRender(){
  var l1='', G;
  for(var i=0;i<GWEN.groups.length;i++){G=GWEN.groups[i];
