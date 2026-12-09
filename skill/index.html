@@ -38,7 +38,7 @@ li{margin:4px 0;line-height:1.6}
 <body>
 <h1>📊 基本面分析 · Skill工具箱</h1>
 <div class="sub">七件套 · 2026-10-25 · 对YY说话的版本</div>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -325,6 +325,63 @@ li{margin:4px 0;line-height:1.6}
 </div>
 </div>
 
+<div id="tab-chain" style="display:none">
+<div class="sub">数据底座生成链 · 原始tick→回测用数 · 黄金au先行 · 261209版</div>
+
+<div class="grid">
+  <div class="stat"><div class="n">8</div><div class="l">环·从tick到可用数</div></div>
+  <div class="stat"><div class="n">16年</div><div class="l">全历史 2011-2026</div></div>
+  <div class="stat"><div class="n">322件</div><div class="l">3分钟合约件·零失败</div></div>
+  <div class="stat"><div class="n">193个</div><div class="l">不同合约·181上市批次</div></div>
+  <div class="stat"><div class="n">99.55%</div><div class="l">tick量对拍通过</div></div>
+  <div class="stat"><div class="n">2014起</div><div class="l">全数据起点建议</div></div>
+</div>
+
+<div class="card">
+  <h2>⛓ 八环总览（每环都有标准件）</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee">
+    <tr style="color:#7fb3e8;text-align:left"><th>环</th><th>干什么</th><th>用什么代码/件</th><th>状态</th></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>1 原料仓</b></td><td style="padding:6px;border-bottom:1px solid #22304d">收供应商逐日tick压缩包·只读不动（后悔药永不删）</td><td style="padding:6px;border-bottom:1px solid #22304d">纯仓库 /mnt/hdd/data/期货tick</td><td style="padding:6px;border-bottom:1px solid #22304d">在案</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>2 tick工作夹</b></td><td style="padding:6px;border-bottom:1px solid #22304d">解包落湖：每年1个parquet·13列原样+3列溯源·逐包指纹</td><td style="padding:6px;border-bottom:1px solid #22304d">tick工作夹生成器_v1.py（v1.3.6·出厂签证）+测试器v10</td><td style="padding:6px;border-bottom:1px solid #22304d">✅已登总表</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>3 口径存证</b></td><td style="padding:6px;border-bottom:1px solid #22304d">夜盘生效日官方原文钉死（2013-07-05双源）</td><td style="padding:6px;border-bottom:1px solid #22304d">存证档v01</td><td style="padding:6px;border-bottom:1px solid #22304d">✅已入库</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>4 1分钟建库</b></td><td style="padding:6px;border-bottom:1px solid #22304d">tick→1分钟K线·逐合约×逐年·带出生证</td><td style="padding:6px;border-bottom:1px solid #22304d">ctp_l1_builder_v3_1.py + 十一路检验档 + 测试器v11</td><td style="padding:6px;border-bottom:1px solid #22304d">✅已登总表</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>5 完整性普查</b></td><td style="padding:6px;border-bottom:1px solid #22304d">查全不全：逐年逐盘逐会话实扫·判从哪年起全</td><td style="padding:6px;border-bottom:1px solid #22304d">普查审计件（16路并行）→报告v01</td><td style="padding:6px;border-bottom:1px solid #22304d">✅报告已入库</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>6 3分钟聚合</b></td><td style="padding:6px;border-bottom:1px solid #22304d">1分钟→3分钟K线（屋规R1-R8四锚栅格）</td><td style="padding:6px;border-bottom:1px solid #22304d">聚合器v02 + 测试器v01 + 聚合对齐规范（口径权威）</td><td style="padding:6px;border-bottom:1px solid #22304d">✅已登总表</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>7 对拍+抽验</b></td><td style="padding:6px;border-bottom:1px solid #22304d">外部独立数据打假：对拍通达信+三年份抽验+换路独立重算</td><td style="padding:6px;border-bottom:1px solid #22304d">对拍件v02 + 抽验件v2</td><td style="padding:6px;border-bottom:1px solid #22304d">✅已登总表</td></tr>
+    <tr><td style="padding:6px"><b>8 出厂登记入库</b></td><td style="padding:6px">查重门→三连抽机签→真产物门→总表登记→体检→git分线</td><td style="padding:6px">升版登记器_v1.9 + lint_交付物_v1 + 三连抽门_v1.6</td><td style="padding:6px">✅在役</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🏗 产物三层（越往右越能用）</h2>
+  <p>1️⃣ <b>tick源层</b>（19夹·每年1个parquet） → 2️⃣ <b>1分钟层</b>（20夹·逐合约×逐年·带出生证） → 3️⃣ <b>3分钟层</b>（20夹·16年322件） → 4️⃣ <b>特征大表</b>（下一步探讨） → 5️⃣ <b>回测/训练用数</b></p>
+  <details><summary>全不全·普查结论（261209）</summary>
+    <p>源头2011-03-31~2026-08-31·193合约·逐日采购包勾稽0缺。<b>不全年份只有4个</b>：2011缺头3个月+8月4日1天·2012缺6月上半月10个交易日·2013夜盘缺53晚（您拍板不补）·2015缺3天。2026只到8-31（9月起供应商未供）。</p>
+  </details>
+</div>
+
+<div class="card">
+  <h2>🧭 回测/训练从哪年起用（普查拍板）</h2>
+  <p><b>建议2014-01-01起全</b>：2014+2016~2025共11个整年无缺口；2020疫情停夜61晚=交易所真实停市。若一天不容缺→2016起用。2011/2012/2013/2015带缺年份不用即可。</p>
+</div>
+
+<div class="card">
+  <h2>📄 关键文档（点开即读）</h2>
+  <ul>
+    <li><a href="chain/chain1.html">第1道·原始tick到parquet 标准文档 v01</a></li>
+    <li><a href="chain/chain2.html">第2道·parquet到1分钟汇聚 标准文档 v02</a></li>
+    <li><a href="chain/chain3.html">第3道·1分钟到3分钟聚合 标准文档 v02</a></li>
+    <li><a href="chain/chain_wugui.html">聚合对齐规范（屋规R1-R8）v1</a></li>
+    <li><a href="chain/chain_duipai.html">第3道·三分钟对拍通达信 报告 v03</a>（您供数据2026-07-24起·Au2612）</li>
+    <li><a href="chain/chain_pucha.html">全历史完整性普查 报告 v01</a>（2011-2026·261209）</li>
+    <li><a href="chain/chain_zhang.html">黄金收尾五序·进度总账 v01</a></li>
+  </ul>
+  <details><summary>各件在机器上的绝对路径</summary>
+    <p class="path">原料仓 /mnt/hdd/data/期货tick<br>tick源层 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/19_原始tick工作夹_261207<br>1分钟+3分钟产物 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/20_L1一分钟工作夹_261208<br>七份关键文档 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/<br>标准件代码仓 /root/.openclaw/workspace/hhyxL/20-29-GC-engineering/28-standards/<br>登记两本账 /root/.openclaw/workspace/hhyxL/50-59-ZL-governance/02-registry/</p>
+  </details>
+</div>
+</div>
+
 <script>
 function sw(t){
   document.getElementById('tab-tool').style.display = t==='tool'?'':'none';
@@ -341,6 +398,8 @@ function sw(t){
   document.getElementById('tb-short').className = 'tab'+(t==='short'?' on':'');
   document.getElementById('tab-std').style.display = t==='std'?'':'none';
   document.getElementById('tb-std').className = 'tab'+(t==='std'?' on':'');
+  document.getElementById('tab-chain').style.display = t==='chain'?'':'none';
+  document.getElementById('tb-chain').className = 'tab'+(t==='chain'?' on':'');
   if(t==='std' && !window._stInit){window._stInit=1;swst('read');}
   if(t==='short' && !window._swsInit){window._swsInit=1;sws('art');}
   if(t==='yaocai') loadY();

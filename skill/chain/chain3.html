@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第3道·1分钟到3分钟聚合 标准文档 v02</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<h1>数据重做_第3道1分钟到3分钟聚合_标准文档_20261208_v02</h1>
+<p>&lt;!-- 七段: 数据重做_第3道标准文档_黄金au聚合_时段全史_20261208_v02 --&gt;&lt;!-- 状态: 复工会审过·必改4条已落实（意见件v01）·待YY阅后定稿锁转正 --&gt;</p>
+<ul><li><b>状态</b>：复工会审过·必改4条已落实（YY 261208 21:11五序令序4·会审意见件=数据重做_第3道三件复工会审意见_261208_v01.md·总判定过·本v02落实必改1/2/3＋证据档重签对应必改4）</li><li><b>血统</b>：QQ3线主会话（hhyx/glm-5.3-flash）2026-12-08夜执笔；上游＝聚合对齐规范_v1.md（屋规R1-R8·口径唯一权威）＋数据重做_第3道1分钟到3分钟聚合器_20261208_v01.py（试产件·对拍通过）→数据重做_第3道1分钟到3分钟聚合器_20261208_v02.py（转正版·md5=cd703d306083f316）＋对拍报告v03（勘误版·量99.55%全等·价99.90%在0.5元内即4909/4914·差异三类全归因）＋第2道标准文档v02（格式与检验法模板）＋复工会审意见v01（总判定过·必改4条已落实）</li><li><b>锁状态</b>：待复工会审判决→YY阅后定稿锁</li><li><b>服务主线</b>：宗旨总纲主线A（量化赚钱·黄金短线策略）·数据准备第3道；不涉主线B（供血线）</li><li><b>六环链位置</b>：干环（本件+聚合器转正+测试器）→双查环（§六自审）→复工会审环（送审中）</li></ul>
+<h2>一、链路总览</h2>
+<p>全链四道：原始tick→（第1道）→年parquet→（第2道）→1分钟parquet→<b>（第3道·本件）→3分钟parquet</b>→（第4道·策略用）。本道输入=第2道产物（列：td/contract/session/bm/o/h/l/c/v），输出=3分钟K线（列：td/contract/session/bm3/o/h/l/c/v/n1m），聚合器=数据重做_第3道1分钟到3分钟聚合器_20261208_v02.py（v01试产件转正版）。</p>
+<h2>二、口径卡（做出来什么样＝对的·黄金au实测）</h2>
+<table><tr><th>项</th><th>口径</th><th>依据</th></tr><tr><td>聚合规则</td><td>o=组内首根开·h=组内最高·l=组内最低·c=组内末根收·v=组内量求和·n1m=组内1分钟根数</td><td>屋规+对拍实证</td></tr><tr><td>M3标签</td><td>组末标签（R4）：09:01-09:03组→标签bm3=543（09:03式）；禁组末+1</td><td>屋规R4·白银v1.8</td></tr><tr><td>日盘段锚</td><td>三自然段锚541/631/811（09:01/10:31/13:31起·段长75/60/90分钟）·禁跨段混桶（R8禁570旧锚）</td><td>屋规R8·白银v1.7</td></tr><tr><td>夜盘段</td><td>一段锚1261·段长330分钟（21:01-02:30·右端标签1590）·110个M3桶整·禁02:33幻影根（R5/R6）</td><td>屋规R5/R6·白银v1.8</td></tr><tr><td>td归属</td><td>夜盘归CTP TradingDay（R7·td列权威·禁日历猜）·td内夜先日后（session 2→1）</td><td>屋规R7·第2道同源</td></tr><tr><td>空桶</td><td>不合成无1分钟根支撑的桶；1分钟根在而零成交（v=0）的桶照产（持仓价填充）——夜盘110桶整（屋规R6）之基；对拍中通达信也印空桶1根（0728 02:09）为我方独有·判定=口径差非错（会审实锤：试产物v=0桶14根·0728 02:09桶o=c=893.70）</td><td>对拍报告v03§四·会审意见件v01项6</td></tr><tr><td>排序</td><td>按（td·夜1日2·bm3）升序</td><td>聚合器SESSION_ORDER</td></tr></table>
+<h2>三、检验法（做完怎么验对错）</h2>
+<ol><li><b>对拍他源</b>：抽合约×时段对通达信导出3分钟（主键=交易日+组末标签内连）：量全等≥99%·价差≥0.5元仅孤立个位数根·不成串·逐根归因留观（不设固定万分比线——试产实证5根/4914=万分之10.2属孤立个位数）·覆盖差逐项拆账之和=差集总数（试产实证：au2612 2026-07~08·4914/4915对上·量99.55%·价大差5根·拆账3226=3145+79+1+1零异常——对拍报告v03）</li><li><b>边界四角</b>：夜首M3=1263·夜末=1590（R6）·日首=543（R4）·日末=900（R2）；bm3域⊆[543,900]∪[1263,1590]·3分钟栅格（bm3≡段锚+2 mod 3）</li><li><b>幻影哨</b>：bm3&gt;1590根数必须=0（R6禁02:33幻影）</li><li><b>跨段哨</b>：每M3组内1分钟根的bm必须全落在同一段（禁日盘三段混桶·R8）</li><li><b>复算抽查</b>：抽M3根对回1分钟重算OHLCV（o首/hmax/lmin/c末/vsum）全等；n1m=组内根数</li><li><b>出生证</b>：转正版聚合器每跑必出出生证JSON（工具戳/参数/根数/td数/合约数·复读比对）</li></ol>
+<p><b>试产实测数卡（对拍报告v03·au2612 2026-07~08实数备查）</b>：我方桶8140/他方窗内4915/对上4914/量全等99.55%（4892根）/价差&lt;0.5元99.90%（4909/4914·勘误：v01曾误写98.9%）/价差≥0.5元5根（最大1.04元）；覆盖差拆账：仅我方有3226=3145+79+1+1（3145=7/1-23他方未导·79=0724起点前段·1=0728空桶02:09·1=0727 01:35↔01:36时标互换）；四角值对：夜(1263,1590)·日(543,900)；夜盘110桶整·v=0桶14根（零成交照产）；旧锚570禁用。</p>
+<h2>四、坑清单与断言门（历史坑→硬检查）</h2>
+<table><tr><th>坑</th><th>断言门</th></tr><tr><td>旧钳制把09:00-09:30压一根+组末+1标签（黄金研究M3 FAIL×2根源）</td><td>门A：日首M3=543·bm3=段锚+pos*3+2（四锚族541/631/811/1261均≡1 mod3→标签≡0 mod3）</td></tr><tr><td>02:33幻影根（夜盘110桶基+1）</td><td>门B：bm3&gt;1590断言=0</td></tr><tr><td>段锚570旧锚跨段混桶</td><td>门C：组内bm全同段·锚=541/631/811/1261四选一</td></tr><tr><td>薄合约段首缺根时锚取min偏移</td><td>门D：锚取段声明锚（代码强制·非gseg.bm.min）</td></tr><tr><td>夜盘td归自然日</td><td>门E：夜盘td=CTP TradingDay（输入td列直承·session=2组td与第2道一致）</td></tr><tr><td>空桶幻印</td><td>门F：空桶不产（groupby自然无·不补假桶）</td></tr></table>
+<h2>五、用法与转正件</h2>
+<ul><li>聚合器：<code>数据重做_第3道1分钟到3分钟聚合器_20261208_v02.py &lt;1分钟parquet&gt; &lt;合约&gt; &lt;起td&gt; &lt;止td&gt; &lt;输出parquet&gt;</code>（转正版·带出生证+六门内嵌）</li><li>测试器：<code>测试器_第3道聚合器_261208_v01.py</code>（测点：四角/R4标签/幻影哨/跨段哨/复算抽查/空桶/夜先日排序——全PASS出口0）</li><li>落盘前必跑：python3 对齐预检_v1.py au &lt;输出parquet&gt;（rc≠0=拒收）</li><li>登记血统：聚合器v02（转正·登记器v1.9）＋测试器v01（probe-run三轮机签）</li></ul>
+<h2>六、与最像件的差别（查重留痕·铁律57）</h2>
+<table><tr><th>最像件</th><th>差别</th></tr><tr><td>第2道合成器ctp_l1_builder_v3.1</td><td>输入对象不同（tick vs 1分钟根）·门系不同（15门tick级 vs 6门桶级）·第3道不重做tick对齐</td></tr><tr><td>白银v1.8聚合链（屋规出处）</td><td>品种不同（au vs ag）·屋规R1-R8同源引用·au实测段锚与夜盘口径完全一致</td></tr><tr><td>对齐预检_v1.py</td><td>用途不同（落盘后体检 vs 本道聚合生成）·上下游关系非替代</td></tr></table>
+<h2>七、下一品种复用法</h2>
+<ol><li>换品种只改：合约参数＋该品种段锚表（日盘段数/段长可能异·如国债bm570例外）＋夜盘有无关（无夜盘品种NIGHT段跳过）</li><li>屋规R1-R8不随品种改；口径卡二表逐条对实盘首末根复测一遍再定</li><li>对拍他源沿用§三检验法1（量全等≥99%线不放松）</li></ol>
+<h2>八、升级记录</h2>
+<ul><li>v01 2026-12-08夜：首版（YY五序令序4·试产件对拍通过后转正新写·送复工会审）</li></ul>
+<h2>自审（双查）</h2>
+<ul><li>正查：逐节对回屋规R1-R8与对拍报告v02实数——口径卡七行全部有出处；检验法6条全部有试产实证或代码门</li><li>反查：换角度——①拿试产物实测复核四角（1263/1590/543/900已在runner检验档10/10过）②量99.55%全等=桶切分无误的强证据（若切分错量必大面积差）③v01误行（周日晚缺段）在v02对拍报告中被双查揪出更正——本件口径卡不沿用任何未实数化的旧结论</li></ul>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/数据重做_第3道1分钟到3分钟聚合_标准文档_20261208_v02.md</div>
+<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · 2026-12-09 09:22 · 大道</div>
+</body></html>

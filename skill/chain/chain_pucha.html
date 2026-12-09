@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>全历史完整性普查 报告 v01 (2011-2026)</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<h1>数据重做_au全历史_完整性普查_报告_2011-2026_261209_v01</h1>
+<p>&lt;!-- 底料: 19_原始tick工作夹_261207/au/au_2011..2026.parquet(源头16年)·审计件=数据完整性普查_261209/audit_v1.py+audit_v2_verdict.py+probe_2020_night.py --&gt;&lt;!-- 状态: 已完待审 --&gt;&lt;!-- 令源: YY 261209 07:50语音令"把数据全不全检查一遍·不全是哪些地方不全·差了哪什么" --&gt;</p>
+<ul><li><b>状态</b>：已完待审（普查完成·全部结论实扫源头parquet实证）</li><li><b>案子</b>：黄金短线主线A·数据重做黄金收尾五序后续·全历史完整性普查（品种=黄金au·时段=2011-2026·逐笔tick源头层普查·1分钟/3分钟两层由源头决定）</li><li><b>血统</b>：QQ3线主会话实算；源头=供应商采购日包池（体检单勾稽0缺包·builder忠实于源）</li><li><b>锁状态</b>：待YY阅</li><li><b>服务主线</b>：宗旨总纲主线A（量化赚钱·黄金短线）；不涉主线B</li><li><b>六环链位置</b>：干环产物→双查环</li><li><b>数据表口径</b>：品种=黄金au（上期所黄金期货）·时段=2011-01-01~2026-12-09（源头实际覆盖2011-03-31~2026-08-31）·笔数=逐行"交易日数/交易晚数"·MDD（最大回撤）不适用（本表非成绩表）·每个数字自解释</li></ul>
+<hr>
+<h2>一、结论先行</h2>
+<ol><li><b>源头整体</b>：2011-03-31 ~ 2026-08-31，共16个年度文件，193个不同合约，逐日采购包与清单勾稽0缺（各年体检单"过关"在案）。</li><li><b>回测/训练用全数据起点建议：2014-01-01起</b>。2014、2016、2017、2018、2019、2020、2021、2022、2023、2024、2025共11个年度整年无缺口（2020年疫情停夜盘是交易所真实停市，数据忠实，不算缺）。</li><li><b>不全年份共4个</b>：2011（缺头3个月57个交易日＋8月4日1天）、2012（缺6月1日~14日10个交易日）、2013（夜盘缺3个半月·已拍板选a不补）、2015（缺8月6日/21日/26日3天）。</li><li><b>2026年只到8月31日</b>（源尾·9月起供应商未供·YY 261209令不等9月tick）。</li></ol>
+<h2>二、年度总表（品种=黄金au·源头实扫）</h2>
+<table><tr><th>年</th><th>实有交易日</th><th>日盘上午</th><th>日盘下午</th><th>实有交易晚</th><th>缺口</th><th>年度判定</th></tr><tr><td>2011</td><td>186</td><td>全</td><td>全</td><td>0（当年还没夜盘）</td><td>缺1月1日~3月30日（57个交易日·源头首包=20110331.zip）＋缺8月4日1天</td><td>不全</td></tr><tr><td>2012</td><td>233</td><td>全</td><td>全</td><td>0（当年还没夜盘）</td><td>缺6月1日、6月4~8日、6月11~14日共10个交易日</td><td>不全</td></tr><tr><td>2013</td><td>238</td><td>全</td><td>全</td><td>53（10月18日起）</td><td>夜盘缺2013-07-05晚（首夜）~10月17日晚共53个交易晚（供应商缺录·YY已拍板选a不补）</td><td>半全（日盘全）</td></tr><tr><td>2014</td><td>245</td><td>全</td><td>全</td><td>238</td><td>无（缺的7个交易晚全是法定节日停夜）</td><td>全</td></tr><tr><td>2015</td><td>241</td><td>全</td><td>全</td><td>233</td><td>缺8月6日、8月21日、8月26日共3天</td><td>不全（差3天）</td></tr><tr><td>2016</td><td>244</td><td>全</td><td>全</td><td>237</td><td>无</td><td>全</td></tr><tr><td>2017</td><td>244</td><td>全</td><td>全</td><td>238</td><td>无</td><td>全</td></tr><tr><td>2018</td><td>243</td><td>全</td><td>全</td><td>236</td><td>无</td><td>全</td></tr><tr><td>2019</td><td>244</td><td>全</td><td>全</td><td>237</td><td>无</td><td>全</td></tr><tr><td>2020</td><td>243</td><td>全</td><td>全</td><td>175</td><td>交易晚缺68：疫情停夜61晚（2020-02-03晚~04-30晚，交易所公告停夜·真实停市）＋法定节日停夜6＋11月10日晚单缺1（疑当晚交易所线路故障·待查证）</td><td>全（忠实反映真实停市）</td></tr><tr><td>2021</td><td>243</td><td>全</td><td>全</td><td>236</td><td>无</td><td>全</td></tr><tr><td>2022</td><td>242</td><td>全</td><td>全</td><td>235</td><td>无</td><td>全</td></tr><tr><td>2023</td><td>242</td><td>全</td><td>全</td><td>236</td><td>无</td><td>全</td></tr><tr><td>2024</td><td>242</td><td>全</td><td>全</td><td>235</td><td>无</td><td>全</td></tr><tr><td>2025</td><td>243</td><td>全</td><td>全</td><td>237</td><td>无</td><td>全</td></tr><tr><td>2026</td><td>160</td><td>全</td><td>全</td><td>155</td><td>9月1日起源头无包（源尾·进行中年度）</td><td>到8-31为止</td></tr></table>
+<p>注：每年"缺的交易晚"明细已逐个对照法定节日（元旦/春节/清明/五一/端午/中秋/国庆前夜停夜），全部对得上；2014~2026年除2020年外，缺夜清单里<b>一个</b>可疑缺晚都没有。</p>
+<h2>三、日盘缺口明细（共4件·全部源头无包）</h2>
+<table><tr><th>缺口</th><th>范围</th><th>差多少</th><th>实证</th></tr><tr><td>2011头部</td><td>2011-01-01~03-30</td><td>57个交易日</td><td>源头首包=20110331.zip·采购包池前3个月没有包</td></tr><tr><td>2011-08-04</td><td>单日（周四）</td><td>1天</td><td>前后日0803/0805都有数·仅此日全源无行</td></tr><tr><td>2012年6月上中旬</td><td>6月1日、4~8日、11~14日</td><td>10个交易日连片</td><td>当年包池233包＜实有交易日243·恰好差10包</td></tr><tr><td>2015年8月</td><td>8月6日、8月21日、8月26日</td><td>3天</td><td>三天各自前后日都有数·账面勾稽：实有241＋缺3=244=261个工作日-17个法定休市日（含9月3-4日阅兵休市）✓</td></tr></table>
+<h2>四、夜盘判别（三分类）</h2>
+<ol><li><b>生效前（合法）</b>：2011、2012全年无夜盘＋2013年7月5日前的交易日——夜盘2013-07-05才开（序2官方存证）。</li><li><b>法定节日停夜（合法）</b>：2014~2026每年6~8个"节前最后一晚"停夜，清单逐个对节日全对上。</li><li><b>真缺（3件）</b>：</li></ol>
+<ul><li>2013-07-05晚~10-17晚53个交易晚——供应商缺录，YY 261209拍板选a不补，销账；</li><li>2020-02-03晚~04-30晚61个交易晚——新冠疫情交易所公告停夜盘（真实停市，数据忠实），2020-05-06晚恢复有实锤（td=20200507夜盘数据在）；</li><li>2020-11-10晚1个交易晚单缺——疑当晚交易所夜盘线路故障事件，公开检索通道暂超时未能查证，标<b>待查证</b>（不影响回测主力使用，量级=1晚）。</li></ul>
+<h2>五、逐合约检查</h2>
+<ul><li>193个合约，181个上市批次，<b>0批次异常</b>（无上市延迟超30天的合约，无首末日期异常）。</li><li>序5的322件=Σ年合约数（21+24+22+19+20×10+16），账实相符。</li></ul>
+<h2>六、自审（双查）</h2>
+<ul><li>正查：16年逐年顺核三窗覆盖（日盘上午/下午/夜盘）＋零成交工作日逐个对法定节日＋逐合约首末与上市批次（181批·0异常）；夜缺三分类清单逐条过（生效前/节日停夜/真缺）。</li><li>反查：换角度验——①账面勾稽逐年平账：2011实有186+缺58=260工作日-16法定休市✓·2012实有233+缺10=243✓·2015实有241+缺3=244=261-17✓·2013实有238=当年法定交易日✓；②缺夜加总分解：2020总缺68=疫情61+节日6+11-10晚1✓·2013总缺53全落在缺口窗✓·其余年份缺夜=当年节日停夜个数逐个对节日✓；③缺口反证：每个缺口日前后相邻交易日都有数且全源无该日行（非时段窗误判）·2020周一疑似缺夜经探针实扫=真无夜窗行（疫情停夜非标签问题）；④源头层结论对两层产物生效：1分钟/3分钟由同源出生，缺口同传（builder忠实于源已在序3追根定谳）。</li></ul>
+<h2>七、方法与验证（复现路径）</h2>
+<ul><li>审计脚本与中间数据（hhyxL/tmp区·14日清场）：</li></ul>
+<p>/root/.openclaw/workspace/hhyxL/tmp/数据完整性普查_261209/audit_v1.py（16路并行全扫·定档行：轻活·可拆16年·16路全并行·单件内存&lt;1G）/root/.openclaw/workspace/hhyxL/tmp/数据完整性普查_261209/audit_v2_verdict.py（夜缺三分类判别）/root/.openclaw/workspace/hhyxL/tmp/数据完整性普查_261209/probe_2020_night.py（2020夜盘探针）/root/.openclaw/workspace/hhyxL/tmp/数据完整性普查_261209/audit_detail.json、audit_verdict_v2.json、td_all.json（逐日逐合约明细）</p>
+<ul><li>判别口径：夜窗=20:50~02:35·上午窗=08:55~11:35·下午窗=13:20~15:05；缺夜合法判据=上一交易日与本交易日之间夹有非交易日（节日）。</li><li>公开日历核对通道（网络检索）暂超时，2020-11-10晚事件与各法定节日对照以公认日历常识＋账面勾稽为准，11-10晚已标待查证。</li></ul>
+<h2>八、给回测/训练的使用口径（建议）</h2>
+<ol><li>用<b>2014-01-01起</b>的年份段（2014、2016~2025整年＋2026到8-31）；2020年照用（疫情停夜=真实停市）。</li><li>若容不得任何缺日：从<b>2016-01-01</b>起（2016起无任何数据缺，唯2020停夜与2026年未完属真实世界）。</li><li>2015可用但8月有3天断点；2012可用但6月有10天断点；2011可用但缺头3个月；2013夜盘信号缺3个半月（已拍板不补）。</li></ol>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/数据重做_au全历史_完整性普查_报告_2011-2026_261209_v01.md</div>
+<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · 2026-12-09 09:22 · 大道</div>
+</body></html>

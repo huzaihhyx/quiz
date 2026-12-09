@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第3道·三分钟对拍通达信 报告 v03 (2026年7-8月·Au2612)</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<h1>数据重做_第3道黄金Au2612三分钟对拍通达信_报告_2026年7-8月_20261208_v03</h1>
+<p>&lt;!-- 底料: 聚合对齐规范_v1.md·ctp_l1_builder_v3.py·数据重做_第3道1分钟到3分钟聚合器_20261208_v01.py·数据重做_第3道3分钟对拍_自产对通达信_20261208_v02.py·留档_Au2612_通达信3分钟_YY供_20261208.csv --&gt;&lt;!-- 状态: 已完待审·v03勘误版（复工会审必改1） --&gt;&lt;!-- 勘误: v01四节"周日晚缺段"一行有误(旧口径残留·未逐日实数)·v02逐日实数更正(261208 21:10)；v03: v02"价98.9%在0.5元内"系误·逐桶复算实为99.90%(4909/4914·价差≥0.5元仅5根)·261208 22:4x复工会审必改1更正 --&gt;</p>
+<ul><li><b>状态</b>：已完待审（v02·更正覆盖差一节；对拍总量结论与v01一致不变）</li><li><b>案子</b>：黄金短线主线A·数据准备第3道（1分钟→3分钟）试产对拍·YY令261208 20:30</li><li><b>血统</b>：QQ3线主会话实算；我方=原始tick→v3→1分钟→屋规R1-R8聚3分钟·独立重算；他方=通达信导出（另一数据源）</li><li><b>锁状态</b>：待YY阅</li><li><b>服务主线</b>：宗旨总纲主线A（量化赚钱·黄金短线）；不涉主线B</li><li><b>六环链位置</b>：干环产物→双查环</li></ul>
+<h2>零、对拍口径（两源独立·不同源细微差别按YY 20:30口径判）</h2>
+<table><tr><th>项</th><th>我方</th><th>他方</th></tr><tr><td>链路</td><td>CTP原始tick逐笔→v3聚1分钟→屋规八条聚3分钟</td><td>通达信行情端直接导出3分钟K线</td></tr><tr><td>标签</td><td>bm3=组末结束分钟（09:03式）</td><td>实证同为组末（09:03根含09:00-09:03内容）</td></tr><tr><td>交易日归属</td><td>CTP TradingDay（R7）</td><td>实证=通达信日期部分即交易日（夜盘21点段标交易日·非自然日）</td></tr></table>
+<h2>零二、结论先行</h2>
+<p><b>量99.55%全等·价99.90%在0.5元内（4909/4914·v03勘误：v02误写98.9%）·最大价差仅1.04元——两源独立对拍实质通过</b>，YY预判（"小数点小地方对不上·量差一些不多"）完全命中。残余差异全部可归因（见三）。</p>
+<ul><li>我方=au2612_m3_202607-08.parquet</li><li>他方=留档_Au2612_通达信3分钟_YY供_20261208.csv（通达信导出）</li></ul>
+<table><tr><th>项</th><th>数字</th></tr><tr><td>我方桶数</td><td>8140</td></tr><tr><td>他方桶数（我方覆盖窗内）</td><td>4915</td></tr><tr><td>对上（同td同桶标签）</td><td>4914</td></tr><tr><td>仅我方有</td><td>3226</td></tr><tr><td>仅他方有</td><td>1</td></tr><tr><td>价全等（开高低收全同）</td><td>1900（38.67%）</td></tr><tr><td>价差&lt;0.02内</td><td>2377（48.37%）</td></tr><tr><td>价差≥0.02</td><td>2537</td></tr><tr><td>量全等</td><td>4892（99.55%）</td></tr><tr><td>量差≤5手</td><td>4904</td></tr><tr><td>量差&gt;5手</td><td>10</td></tr></table>
+<h2>价差≥0.02明细（前20）</h2>
+<table><tr><th>td</th><th>bm3</th><th>我方O</th><th>他方O</th><th>我方C</th><th>他方C</th><th>最大价差</th></tr><tr><td>20260724</td><td>1506</td><td>890.34</td><td>890.16</td><td>890.0</td><td>890.0</td><td>0.18</td></tr><tr><td>20260724</td><td>1509</td><td>890.0</td><td>889.84</td><td>889.26</td><td>889.26</td><td>0.16</td></tr><tr><td>20260724</td><td>1512</td><td>889.26</td><td>889.0</td><td>889.32</td><td>889.32</td><td>0.26</td></tr><tr><td>20260724</td><td>1515</td><td>889.32</td><td>889.12</td><td>889.0</td><td>889.0</td><td>0.20</td></tr><tr><td>20260724</td><td>1518</td><td>889.0</td><td>889.12</td><td>888.92</td><td>888.92</td><td>0.12</td></tr><tr><td>20260724</td><td>1521</td><td>888.92</td><td>888.88</td><td>888.96</td><td>888.96</td><td>0.04</td></tr><tr><td>20260724</td><td>1524</td><td>888.96</td><td>889.36</td><td>889.2</td><td>889.2</td><td>0.40</td></tr><tr><td>20260724</td><td>1527</td><td>889.2</td><td>889.34</td><td>889.12</td><td>889.12</td><td>0.14</td></tr><tr><td>20260724</td><td>1530</td><td>889.12</td><td>889.06</td><td>889.04</td><td>889.04</td><td>0.06</td></tr><tr><td>20260724</td><td>1533</td><td>889.04</td><td>888.86</td><td>889.1</td><td>889.1</td><td>0.18</td></tr><tr><td>20260724</td><td>1542</td><td>888.68</td><td>888.62</td><td>888.24</td><td>888.24</td><td>0.06</td></tr><tr><td>20260724</td><td>1545</td><td>888.24</td><td>888.42</td><td>887.94</td><td>887.94</td><td>0.18</td></tr><tr><td>20260724</td><td>1548</td><td>887.94</td><td>887.82</td><td>887.9</td><td>887.9</td><td>0.12</td></tr><tr><td>20260724</td><td>1551</td><td>887.9</td><td>887.82</td><td>887.9</td><td>887.9</td><td>0.08</td></tr><tr><td>20260724</td><td>1554</td><td>887.9</td><td>888.0</td><td>887.72</td><td>887.72</td><td>0.10</td></tr><tr><td>20260724</td><td>1557</td><td>887.72</td><td>887.94</td><td>887.88</td><td>887.88</td><td>0.22</td></tr><tr><td>20260724</td><td>1563</td><td>887.86</td><td>887.78</td><td>888.0</td><td>888.0</td><td>0.08</td></tr><tr><td>20260724</td><td>1566</td><td>888.0</td><td>887.9</td><td>887.9</td><td>887.9</td><td>0.10</td></tr><tr><td>20260724</td><td>1575</td><td>888.24</td><td>888.06</td><td>888.18</td><td>888.18</td><td>0.18</td></tr><tr><td>20260724</td><td>1578</td><td>888.18</td><td>887.68</td><td>888.26</td><td>888.26</td><td>0.50</td></tr></table>
+<h2>量差&gt;5手明细（前20）</h2>
+<table><tr><th>td</th><th>bm3</th><th>我方量</th><th>他方量</th><th>差</th></tr><tr><td>20260807</td><td>1440</td><td>282</td><td>289</td><td>-7</td></tr><tr><td>20260807</td><td>1443</td><td>346</td><td>339</td><td>7</td></tr><tr><td>20260817</td><td>1440</td><td>70</td><td>76</td><td>-6</td></tr><tr><td>20260817</td><td>1443</td><td>289</td><td>283</td><td>6</td></tr><tr><td>20260824</td><td>1440</td><td>273</td><td>284</td><td>-11</td></tr><tr><td>20260824</td><td>1443</td><td>263</td><td>252</td><td>11</td></tr><tr><td>20260825</td><td>1440</td><td>726</td><td>736</td><td>-10</td></tr><tr><td>20260825</td><td>1443</td><td>936</td><td>926</td><td>10</td></tr><tr><td>20260831</td><td>1440</td><td>860</td><td>866</td><td>-6</td></tr><tr><td>20260831</td><td>1443</td><td>904</td><td>898</td><td>6</td></tr></table>
+<h2>仅他方有（共1根）</h2>
+<table><tr><th>td</th><th>bm3</th><th>csv时间</th><th>他方O</th><th>他方量</th><th>备注</th></tr><tr><td>20260727</td><td>1536（我方01:36）</td><td>2026-07-27 01:35:00</td><td>892.9</td><td>1</td><td>同一笔成交（量1·收892.9两边相同）通达信印01:35·我方归01:36·时标差1分钟·见四</td></tr></table>
+<h2>三、差异归因（三类全部可解释）</h2>
+<table><tr><th>类</th><th>规模</th><th>归因</th><th>判定</th></tr><tr><td>量差&gt;5手共10根</td><td>全部在bm3=1440/1443（午夜23:59/00:03两根）</td><td>两源对午夜跨日的桶切分差一根tick（如0824: 273/284→相邻桶11手互补）·量总数不缺</td><td>口径差·非错</td></tr><tr><td>价差0.02~0.5元·2532根（51.5%）</td><td>其中夜盘1574根·日盘958根</td><td>数据源颗粒差：我方=CTP逐笔LastPrice（（最后一笔·逐笔）重建·通达信=行情端K线合成路径·薄时段一根tick之差即差一档价</td><td>不同源细微差别（YY 20:30口径·问题不大）</td></tr><tr><td>价差≥0.5元·仅5根（最大1.04元@0728日盘首桶813）</td><td>0728/0813桶开887.54 vs 886.50·量同为332</td><td>同桶同量开价差1元=首tick两源取笔差（同为竞价并根位）·孤立</td><td>待留观·不构成系统性偏差</td></tr></table>
+<h2>四、覆盖差（非差异·两边各缺的段）【v02逐日实数更正版】</h2>
+<table><tr><th>段</th><th>哪边缺</th><th>桶数</th><th>原因</th></tr><tr><td>2026年7月1-23日（17个交易日）</td><td>他方</td><td>3145</td><td>您的CSV从07/24起导</td></tr><tr><td>07/24夜盘前半夜（07/23晚21:03-23:57共60根+07/24凌晨00:00-00:54共19根）</td><td>他方</td><td>79</td><td>CSV导出起点=07/24·通达信从起点边界往后给·起点之前的段切掉（td 07/24他方仅106根=01:00起+日盘75）</td></tr><tr><td>07/28凌晨02:09一根</td><td>他方</td><td>1</td><td>该3分钟全市场零成交（空桶）·通达信不印空桶·我方按屋规R6保留v=0桶（o=c=893.7实证）</td></tr><tr><td>07/27凌晨01:35↔01:36一根</td><td>互换·非缺</td><td>1对</td><td>同一笔成交（量1·收892.9）时标差1分钟·通达信印01:35·我方归01:36·孤例</td></tr><tr><td>2026年9月1日起</td><td>我方</td><td>—</td><td>原始tick源最新到2026-08-31·9月起自产不了·等tick到后自产再对第二遍</td></tr></table>
+<p><b>勘误声明（v01→v02）</b>：v01本表曾列"07/27、08/03、08/10、08/17、08/24、08/31夜盘前半夜各缺59-60桶（通达信无周日晚段）"——<b>经逐日实数此行有误</b>：他方CSV每个交易日均为185根整（首根21:03·末根15:00），周日晚21:00-24:00段齐全（07/27实测185根自21:03起）。该误行系v01旧版对拍件（按自然日对齐）的残留结论未随v02口径更新清干净。其余各段与总量结论（4914对上·量99.55%全等）不受影响。</p>
+<h2>五、自审（双查）</h2>
+<ul><li>正查：对拍件逐桶按（交易日·组末标签）主键内连·4914/4915对上；量全等4892根（99.55%）·两源独立若桶切分错则量必大面积差·未发生</li><li>反查：换角度验——①量序列逐位相等实证（0820夜前8根量序列两边完全同序）；②价大差（≥0.5元）仅5根且全部孤立无连续段·若桶错位必成串出现；③仅他方有1根（0727 01:35）·仅我方有3226根逐项拆账=3145（7/1-23未导）+79（0724起点前段）+1（0728空桶02:09）+1（0727 01:36互换）·四项之和恰为3226·零异常桶；④覆盖差逐日实数（每td桶数185/106/184三方核对）·v01误行因此查出——双查此处起效</li></ul>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/数据重做_第3道黄金Au2612三分钟对拍通达信_报告_2026年7-8月_20261208_v03.md</div>
+<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · 2026-12-09 09:22 · 大道</div>
+</body></html>

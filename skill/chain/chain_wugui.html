@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>聚合对齐规范(屋规R1-R8) v1</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<h1>聚合对齐规范（屋规）v1（261013 21:5x YY令·"聚合总出错·要一张全餐表"）</h1>
+<blockquote>定版依据=白银五人组终版引擎 V7AuroraFlipAg <b>v1.7/v1.8-ag3m（2026-09-28聚合层修复重考）</b>+任务书_FS3m聚合层修复重考_v1。本文件=全品种L0/L1/M1/M3聚合的<b>唯一对齐标准</b>，与《全品种参数总表_v1.md》（时段权威）配套；执行件=<code>对齐预检_v1.py</code>（PASS/FAIL·rc门）。</blockquote>
+<h2>八条对齐铁律（R1-R8）</h2>
+<table><tr><th>#</th><th>规则</th><th>期望值</th><th>判例源</th></tr><tr><td>R1</td><td>商品首M1=09:01（09:00整点开张）</td><td>bm中位=541</td><td>铁律#9+67品种实测</td></tr><tr><td>R2</td><td>商品末M1=15:00（15:01后折入15:00）</td><td>bm中位=900</td><td>同上+白银v1.8</td></tr><tr><td>R3</td><td><b>早盘不坍缩</b>：09:00-09:30自然M1逐根在，禁压一根</td><td>09:01-09:30≈30根</td><td>白银v1.7"ag 9:00连续开盘不坍缩9:30(旧钳制把竞价+09:00~09:30压一根bar)"</td></tr><tr><td>R4</td><td>M3=组末标签（09:03式=09:01-09:03），禁组末+1</td><td>首M3标签=09:03</td><td>白银v1.8"3m标签首+3→组末bin(09:03式)"</td></tr><tr><td>R5</td><td>夜盘首M1=21:01（竞价20:56-21:00折入首根·允许）</td><td>bm=1261</td><td>白银night W5·金银同</td></tr><tr><td>R6</td><td>夜盘110根整·末M3=02:30·<b>禁02:33幻影根</b></td><td>110 bins</td><td>白银v1.8"夜pos0基110根整·修02:33幻影bar"</td></tr><tr><td>R7</td><td>夜盘归属=<b>CTP TradingDay</b>（td列为权威·禁日历猜）</td><td>sd≡td</td><td>总表B节</td></tr><tr><td>R8</td><td>M3段锚=自然段首541/631/811（9:01/10:31/13:31），禁570(9:30)旧锚</td><td>session锚</td><td>白银v1.7"period锚改ag专属541/631/811"</td></tr></table>
+<h2>挂接机制（怎么让未来所有L0/L1/聚合自动对齐）</h2>
+<ol><li><b>生成器强制门</b>：L0/L1/M3任何生成脚本落盘前必跑 <code>python3 对齐预检_v1.py &lt;品种&gt; &lt;产物&gt;</code>，rc≠0=拒写/拒收件（写入26-train-line数据站锚定门清单与底座README·本文件为登记锚）。</li><li><b>验收门</b>：考场/判卷/部署包selfcheck吸收同款检查（对拍锚第一项=对齐预检PASS）。</li><li><b>一处定义</b>：时段/夜盘档位引《全品种参数总表_v1》A节；对齐规则引本文件；两文件互相引用·改一字升版本·禁各线内嵌副本（白名单铁律）。</li><li>新品种开线任务书模板（26-train-line/00五件套）参数表字段7/8/11行直接引这两份文件，lint核对。</li></ol>
+<h2>首批实测（261013夜·脚本实测输出）</h2>
+<ul><li>白银 L1_ag_v2(ag_1min_2026)：<b>PASS</b>（首09:01·末15:00·早盘30根在）</li><li>黄金 研究M3(dvalues_au2606)：<b>FAIL×2</b>——①R4首M3=09:04（09:00-09:30压进首根+组末+1标签·旧钳制）②R6夜盘02:33幻影根在。另R3/R8同源违例（日盘66根·段锚570）。</li><li><b>定性</b>：黄金l1v2复制了白银<b>2026-09-28修复前</b>的旧聚合口径——白银先例=聚合层修复后<b>重考</b>（任务书_FS3m聚合层修复重考_v1）。黄金133/84万成绩在修复重考前不得视为定版。</li></ul>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/聚合对齐规范_v1.md</div>
+<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · 2026-12-09 09:22 · 大道</div>
+</body></html>

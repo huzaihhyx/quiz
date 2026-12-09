@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第1道·原始tick到parquet 标准文档 v01</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<h1>数据重做_第1道原始tick到parquet_标准文档_20261208_v01</h1>
+<p>&lt;!-- 底料: 数据重做_家底_清单_20261206_v01.md·数据重做_四道全重做_方案_20261206_v03.md·19_原始tick工作夹_261207/au_2016_生成记录_v1.json·登记_标准件总表.md(tick工作夹生成器v1.3.6出厂行) --&gt;</p>
+<ul><li><b>状态</b>：现行（首例=黄金au·已收口验证；写毕送辅工会审·YY 261208 11:53令）</li><li><b>案子</b>：黄金短线量化策略主线A（量化赚钱）·数据准备第1道（原始tick数据→parquet存档）全链路标准文档；下一品种照此件流水线复用</li><li><b>血统</b>：QQ3线主会话（hhyx/glm-5.3-flash）2026-12-08 整理；上游＝tick工作夹生成器v1.3.6出厂账、黄金第1道成果账（261207收口）、数据重做_家底_清单_20261206_v01、方案v03、考古A/B回执（runId=3f677d78/b492aa1f）</li><li><b>锁状态</b>：会审修订已落实（必改7之7＋建议4/5·2026-12-08）·待YY阅后定稿锁</li><li><b>服务主线</b>：服务宗旨总纲两条主线之主线A（量化赚钱·黄金短线策略）；不涉主线B（供血线）</li><li><b>六环链位置</b>：方案环（四道全重做方案v03）→ 任务环（配套任务书）→ 干 → 双查环</li></ul>
+<hr>
+<h2>一、链路总览（这一步在整条数据链的位置）</h2>
+<pre><code>采购zip池(原始tick·只读) → tick工作夹生成器 → 第1道工作夹(parquet存档·本文档管到这)
+                                                ↓ 下一步
+                                          第2道：parquet→1分钟汇聚（另件）</code></pre>
+<h2>二、原始tick怎么获取（采购包池实况·A级实测）</h2>
+<table><tr><th>项</th><th>实况</th></tr><tr><td>池路径</td><td>/mnt/hdd/data/期货tick（年份直夹：2011起·至2026）</td></tr><tr><td>体量</td><td>168.61G zip（261207盘账·A级实测）；同盘余587G</td></tr><tr><td>红线</td><td>池子只读永不动（后悔药）；解压态CSV不落盘（YY 261208 10:01令·生成器收尾自证门执法）</td></tr><tr><td>数据形态</td><td>供应商包=500毫秒切片快照（非逐笔流）；每天有08:59集合竞价行1行；Volume列=当日累计量；少量不规则毫秒（352/566/999）；覆盖止2026-08-31</td></tr><tr><td>老年特性</td><td>2019年3月前老tick流无竞价打印（已知类WARN·官方对锚放行线见第2道标准文档）</td></tr></table>
+<h2>三、怎么转成parquet（工具与门）</h2>
+<table><tr><th>项</th><th>实况</th></tr><tr><td>工具</td><td>tick工作夹生成器_v1.py 现役v1.3.6（md5=5b8e97c3·出厂链签证效期至2026-12-08 16:34·到期续签已挂账）</td></tr><tr><td>位置</td><td>/root/.openclaw/workspace/hhyxL/20-29-GC-engineering/28-standards/tick工作夹生成器_v1.py</td></tr><tr><td>流程</td><td>读zip→内存解压→逐类体检→写parquet入工作夹→收尾自证（工作夹白名单12类正式产物外零残留·多一个文件就拒过并点名）</td></tr><tr><td>测试器</td><td>测试器_tick工作夹生成器v1_261206_v10.py（md5=7bf1ce03·960行〔wc -l计数口径〕·112对）；三轮112对0错；对v1.3.5留底回归4对抓中（门有牙）</td></tr><tr><td>产物</td><td>每年一parquet＋生成记录json＋体检单/体检json＋指纹清单＋批次卡＋无竞价行日清单＋首个有量行时刻分布＋带外重复明细（白名单12类·此列主要9类·全名单以v1.3.6出厂账/生成器白名单原文为准）</td></tr></table>
+<h2>四、黄金首例成果账（A级实测）</h2>
+<table><tr><th>项</th><th>数</th></tr><tr><td>行数</td><td>566,116,013行（16年·2011-2026）</td></tr><tr><td>文件</td><td>16个parquet·合计4.74G</td></tr><tr><td>收口</td><td>2026-12-07 13:23</td></tr><tr><td>工作夹</td><td>/root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/19_原始tick工作夹_261207</td></tr><tr><td>复检</td><td>真夹2016年check出口＝0·2011/2026端点预检过（总表出厂口径）·收尾自证过（白名单外残留0个）</td></tr></table>
+<h2>五、第1道检验法（做完怎么算对）</h2>
+<ol><li>体检门：生成器内逐类体检（行数/列型/时间单调/量字段），不过=拒收该年</li><li>收尾自证门：工作夹整洁·白名单外零残留（v1.3.6新增）</li><li>产物账：体检单+指纹清单(md5文件指纹)+批次卡逐年留档可复核</li><li>已知缺口如实报（不静默）：整天缺3天=2015-08-06/08-21/08-26；缺夜盘3天=2015-09-01/09-28/2020-11-11（源采集缺·重做补不了·如实留账）</li></ol>
+<h2>六、下一品种复用法（YY令：下次做下一个品种很简单）</h2>
+<p>照本件流水线：换品种代码+年份区间→生成器直接跑→体检门+收尾自证门自动执法→产物账落工作夹。无品种特有参数（第1道不做时段假设·原样存）。</p>
+<h2>七、升级记录</h2>
+<ul><li>v01 2026-12-08：首版（整理自出厂账/成果账/家底清单/考古回执）</li><li>v01 2026-12-08辅工会审修订：测试器行数改960并注计数口径·删无出处的53类·产物白名单注出处·复检口径与总表对齐（会审必改7之7+建议4/5）</li></ul>
+<h2>自审</h2>
+<ul><li>正查：数字全部对回来源账（成果账/出厂账/盘账），未新造数字</li><li>反查：换角度核——168.61G池与4.74G工作夹比例合理（zip压缩tick）、16 parquet对16年逐年文件；缺口6天与黄金条件清单§五7一致</li></ul>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/数据重做_第1道原始tick到parquet_标准文档_20261208_v01.md</div>
+<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · 2026-12-09 09:22 · 大道</div>
+</body></html>
