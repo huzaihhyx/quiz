@@ -298,7 +298,7 @@ function gwRender(){
 }
 function gwL2(gid){
  var G=GWEN.groups.filter(function(g){return g.id===gid})[0];
- var h='<div class="sub">'+G.name+' · '+G.desc+' · 点人进个人页</div><div class="card"><div class="tabbar"><div class="tab" onclick="gwL1()">← 返回顾问团</div></div></div>';
+ var h='<div class="sub">'+G.name+' · '+G.desc+' · 点人进个人页</div>';
  GWEN.members.filter(function(m){return m.g===gid}).forEach(function(m,idx,arr){
   h+='<div class="card" style="cursor:pointer" onclick="gwL3('+idx+')"><h2>'+m.emoji+' '+m.n+'</h2>'+(m.img?'<img src="'+m.img+'" style="width:72px;height:72px;border-radius:10px;object-fit:cover;float:left;margin:0 12px 4px 0;border:1px solid #2a3a55">':'')+'<p class="bio">'+m.bio+'</p><div style="clear:both"></div><p style="color:'+G.color+'">看他/她的书和观点 →</p></div>';
  });
@@ -316,7 +316,7 @@ var gwCur=null;
 function gwL3(idx){
  var list=GWEN.members.filter(function(m){return m.g==='psy'});
  var m=list[idx]; gwCur=idx;
- var h='<div class="sub">'+m.emoji+' '+m.n+' · 个人页</div><div class="card"><div class="tabbar"><div class="tab" onclick="gwL2(\'psy\')">← 返回成员名单</div></div></div>';
+ var h='<div class="sub">'+m.emoji+' '+m.n+' · 个人页</div>';
  h+='<div class="card">'+(m.img?'<img src="'+m.img+'" style="width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">':'')+'<h2>'+m.n+'</h2><p class="bio">'+m.bio+'</p><div style="clear:both"></div><ul>';
  m.pts.forEach(function(p){h+='<li><b>'+p[0]+'</b>——'+p[1]+'</li>'});
  h+='</ul></div>';
@@ -469,7 +469,7 @@ function sw(t){
   document.getElementById('tb-tijian').className = 'tab'+(t==='tijian'?' on':'');
   document.getElementById('tb-yaocai').className = 'tab'+(t==='yaocai'?' on':'');
   document.getElementById('tb-skill').className = 'tab'+(t==='skill'?' on':'');
-  document.getElementById('tab-guwen').style.display = t==='guwen'?'':'none';
+  document.getElementById('tab-guwen').style.display = t==='guwen'?'':'none'; if(t==='guwen'&&typeof gwL1==='function')gwL1();
   document.getElementById('tb-guwen').className = 'tab'+(t==='guwen'?' on':'');
   document.getElementById('tab-books').style.display = t==='books'?'':'none';
   document.getElementById('tb-books').className = 'tab'+(t==='books'?' on':'');
