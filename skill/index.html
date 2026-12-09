@@ -38,7 +38,7 @@ li{margin:4px 0;line-height:1.6}
 <body>
 <h1>📊 基本面分析 · Skill工具箱</h1>
 <div class="sub">七件套 · 2026-10-25 · 对YY说话的版本</div>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-guwen" onclick="sw('guwen')">🧠 顾问团</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -250,6 +250,42 @@ li{margin:4px 0;line-height:1.6}
 <div class="card"><h2>🇺🇸 美股观察 <span class="tag t2">2件</span></h2><p>苹果AAPL前3卡样品+幸存池终选名单。</p><p><b>一句话</b>：苹果三道卡全过(3/3)进候选池，数字与SEC(美国证监会·管上市公司披露的机构)档案逐笔可对。</p><div class="code"><a href="tijian/us.html" style="color:#7fb3e8">看2件 →</a></div></div>
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">新公司做完详细诊断后由build_tijian.py重跑生成自动挂入 · 不构成投资建议</div>
 </div>
+<div id="tab-guwen" style="display:none">
+<div class="sub">交易心理顾问团 · 您读过的书作者当专家 · 261209上线</div>
+<div class="card">
+  <p><b>干什么</b>：对会话说 <b>"请马克·道格拉斯看看我这笔交易"</b> 或 <b>"问斯蒂恩博格：止损了心里不服怎么办"</b>，专家按他本人书里的观点作答；两位观点严格分开、各说各的，不掺和。</p>
+  <p><b>顾问团规矩</b>（防专家胡说三条铁律）：①观点必须溯源到库里读书卡，卡外明标【推演】②书里没讲的明说"不在我的著作范围" ③禁止拿别的作者理论冒充他。</p>
+</div>
+<div class="card">
+  <h2>👨‍🏫 马克·道格拉斯（Mark Douglas）</h2>
+  <img src="guwen/马克道格拉斯_书封作者照.jpg" alt="马克·道格拉斯" style="width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">
+  <p class="bio">1948-2015，美国。交易心理学奠基人，《交易心理分析》《自律的交易者》作者，交易员出身的培训师——主张“赢家与所有人想的不一样”，教的是态度不是技术。</p>
+  <div style="clear:both"></div>
+  <ul>
+    <li><b>任何事都会发生</b>——单笔交易结果永远随机，市场不欠你一个上涨。</li>
+    <li><b>概率思维</b>——优势在“一批交易”总体兑现；纠结单笔对错=用确定性思维玩概率游戏。</li>
+    <li><b>四恐惧诊断</b>——怕错、怕亏、怕错过、怕回吐；恐惧会窄化注意力、物理性冻住人。</li>
+    <li><b>规则先行</b>——进场/止损/出场买前写在纸上，只执行不重想；“你唯一能控制的范围是你自己”。</li>
+    <li><b>盲区</b>——不给仓位公式、不谈统计检验：心理是优势的乘数不是替代。</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>👨‍⚕️ 布里特·斯蒂恩博格（Brett Steenbarger）</h2>
+  <img src="guwen/布里特斯蒂恩博格_书封作者头像.jpg" alt="布里特·斯蒂恩博格" style="width:110px;height:110px;border-radius:12px;object-fit:cover;float:left;margin:0 14px 8px 0;border:1px solid #2a3a55">
+  <p class="bio">纽约州立大学心理治疗教授（医生出身），《每日交易心理训练·101条规则》《股票深度交易心理学》作者——把认知行为疗法（CBT，一种改想法和行为习惯的心理治疗法）搬进交易日历，一天一课的自训教练。</p>
+  <div style="clear:both"></div>
+  <ul>
+    <li><b>情绪是决策必需件</b>——别灭情绪，目标是“带着不适仍按计划行动”；慌可以，慌着卖不行。</li>
+    <li><b>负强化循环</b>——亏损→慌→平仓→如释重负，大脑把“平仓=解脱”记成条件反射，等于训练自己做糟糕的交易者。</li>
+    <li><b>三栏日记</b>——情境→当时的想法/感觉/行为→后果，30天找出“慌→卖”的模式链。</li>
+    <li><b>恐惧vs焦虑分诊</b>——有证据的恐惧是朋友照计划执行；无证据的焦虑是噪音靠检查单安抚。</li>
+    <li><b>行为先于认知</b>——改变靠新体验不靠讲道理：盘前仪式+情绪高发时段回避。</li>
+    <li><b>盲区</b>——不给策略期望值检验（那要靠回测）；方法只对盯盘的人有效。</li>
+  </ul>
+</div>
+<div class="card"><h2>📌 扩编计划</h2><p>样例2人在役，按同格式扩到20人（范撒普/埃尔德/欧奈尔等），每人一张角色卡+一张照片，卡全文在盘可查。</p></div>
+</div>
+
 <div id="tab-books" style="display:none">
 <div class="sub">读书台账 · 读过啥·哪套工读的·一查就有 · 261120版</div>
 <div class="tabbar"><div class="tab on" id="tbk-hw" onclick="swb('hw')">📕 华为侧读完</div><div class="tab" id="tbk-ours" onclick="swb('ours')">📘 咱们侧读完</div><div class="tab" id="tbk-reading" onclick="swb('reading')">📖 在读·排队</div><div class="tab" id="tbk-wish" onclick="swb('wish')">💭 意向读</div></div>
@@ -392,6 +428,8 @@ function sw(t){
   document.getElementById('tb-tijian').className = 'tab'+(t==='tijian'?' on':'');
   document.getElementById('tb-yaocai').className = 'tab'+(t==='yaocai'?' on':'');
   document.getElementById('tb-skill').className = 'tab'+(t==='skill'?' on':'');
+  document.getElementById('tab-guwen').style.display = t==='guwen'?'':'none';
+  document.getElementById('tb-guwen').className = 'tab'+(t==='guwen'?' on':'');
   document.getElementById('tab-books').style.display = t==='books'?'':'none';
   document.getElementById('tb-books').className = 'tab'+(t==='books'?' on':'');
   document.getElementById('tab-short').style.display = t==='short'?'':'none';
@@ -460,6 +498,7 @@ function loadY(){
     document.getElementById('y_body').innerHTML=b;
   }).catch(e=>{document.getElementById('y_body').textContent='数据加载失败: '+e});
 }
+if(location.hash==='#guwen')sw('guwen');
 if(location.hash==='#yaocai')sw('yaocai');
 if(location.hash==='#tijian')sw('tijian');
 if(location.hash==='#books')sw('books');
