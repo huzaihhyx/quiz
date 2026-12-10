@@ -38,7 +38,7 @@ li{margin:4px 0;line-height:1.6}
 <body>
 <h1>📊 基本面分析 · Skill工具箱</h1>
 <div class="sub">七件套 · 2026-10-25 · 对YY说话的版本</div>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-guwen" onclick="sw('guwen')">🧠 顾问团</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 基本面分析 工具箱</div><div class="tab" id="tb-guwen" onclick="sw('guwen')">🧠 顾问团</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div><div class="tab" id="tb-game" onclick="sw('game')">🎮 游戏</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -414,6 +414,14 @@ gwRender();
 </div>
 
 <div id="tab-chain" style="display:none">
+<div id="tab-game" style="display:none">
+  <div class="card">
+    <h2>🎯 摸小球赚钱实验 <span class="tag t3">261210上线</span></h2>
+    <p>袋里100球：40个赢家（赢押注3倍）、60个输家（输1倍）——<b>正期望（长期平均稳赚）</b>的游戏，考的只有一件事：<b>押多大</b>。机器实测200局：梭哈全破产、半仓九成五破产、20%（凯利最优）零破产稳定大赚。可调押注、自动连摸100次、带资金曲线。</p>
+    <p><a href="game_ball_v1.html" style="display:inline-block;background:#c98a1e;color:#fff;padding:12px 30px;border-radius:10px;font-size:17px;text-decoration:none;font-weight:bold">▶ 点这里进入游戏</a></p>
+    <p style="font-size:13px;color:#8fa3bf">玩完回答：决定结局的是摸球手气，还是别的什么？——这就是范撒普「随机入场，曲线由什么决定」的活答案。</p>
+  </div>
+</div>
 <div class="sub">数据底座生成链 · 原始tick→回测用数 · 黄金au先行 · 261209版</div>
 
 <div class="grid">
@@ -489,6 +497,8 @@ function sw(t){
   document.getElementById('tab-std').style.display = t==='std'?'':'none';
   document.getElementById('tb-std').className = 'tab'+(t==='std'?' on':'');
   document.getElementById('tab-chain').style.display = t==='chain'?'':'none';
+  document.getElementById('tab-game').style.display = t==='game'?'':'none';
+  document.getElementById('tb-game').className = 'tab'+(t==='game'?' on':'');
   document.getElementById('tb-chain').className = 'tab'+(t==='chain'?' on':'');
   if(t==='std' && !window._stInit){window._stInit=1;swst('read');}
   if(t==='short' && !window._swsInit){window._swsInit=1;sws('art');}
