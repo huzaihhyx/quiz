@@ -89,17 +89,28 @@ function draw(){
   pts.push(cash);drawChart();upd();
 }
 function auto100(){let i=0;const t=setInterval(()=>{draw();if(++i>=100||cash<1)clearInterval(t);},40);}
+let logScale=true; // 对数刻度(纵轴按倍数压缩·小本金变化也能看清·YY 261110令)
 function drawChart(){
   cx.clearRect(0,0,cv.width,cv.height);
   let mx=Math.max(...pts,1000),mn=Math.min(...pts,0);
   const H=cv.height-28;
   cx.strokeStyle='#3a3f58';cx.beginPath();cx.moveTo(0,H);cx.lineTo(cv.width,H);cx.stroke();
+  // 基准线1000(起始本金)
+  const y0v=1000;
+  const yOf=p=>{ if(p<1)return H; // 破产=贴底
+    const lv=Math.log10(Math.max(p,1)),lv0=Math.log10(y0v),lvmx=Math.log10(Math.max(mx,y0v));
+    return H-((lv-0)/((lvmx-0)||1))*(H-34); };
+  // 1000基准虚线
+  cx.strokeStyle='#5a6a8a';cx.setLineDash([4,4]);cx.beginPath();
+  let y1000=H-((Math.log10(y0v)/Math.log10(Math.max(mx,y0v)||1))||1)*(H-34);
+  y1000=H-(Math.log10(y0v)/(Math.log10(Math.max(mx,y0v))||1))*(H-34);
+  cx.moveTo(0,y1000);cx.lineTo(cv.width,y1000);cx.stroke();cx.setLineDash([]);
   cx.strokeStyle='#a8e063';cx.lineWidth=2;cx.beginPath();
   pts.forEach((p,i)=>{let x=i/Math.max(pts.length-1,1)*(cv.width-16)+8;
-    let y=H-(p-mn)/((mx-mn)||1)*(H-34);i?cx.lineTo(x,y):cx.moveTo(x,y);});
+    let y=logScale?yOf(p):H-(p-mn)/((mx-mn)||1)*(H-34);i?cx.lineTo(x,y):cx.moveTo(x,y);});
   cx.stroke();
   cx.fillStyle='#8fa0b8';cx.font='12px sans-serif';
-  cx.fillText('峰值 '+Math.round(mx)+' · 现值 '+Math.round(cash)+'（起始1000）',8,14);
+  cx.fillText('峰值 '+Math.round(mx)+' · 现值 '+Math.round(cash)+'（起始1000·纵轴对数：越往上翻倍越快，跌到底=破产）',8,14);
 }
 </script>
 </body>
