@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>摸小球赚钱实验 v2.2</title>
+<title>摸小球赚钱实验 v2.3</title>
 <style>
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#12141d;color:#e8ecf3;margin:0;padding:16px;max-width:760px;margin:0 auto}
 h1{font-size:20px;color:#ffd866;margin:6px 0 2px}
@@ -26,8 +26,8 @@ th{color:#ffd866}
 </style>
 </head>
 <body>
-<h1>球袋赚钱实验（范撒普小球·v2.2）</h1>
-<p class="sub">v2·按范撒普《超级交易员训练法》原书的袋子（球摸出后放回）：<b style="color:#a8e063">20个赢家，摸中赢您押注的10倍</b>；<b style="color:#ffb366">70个小输家，输押注的1倍</b>；<b style="color:#ff7d7d">10个大输家，输押注的5倍</b>。八成是输家，但平均每摸一次仍赚0.8倍押注——这是正期望（长期平均稳赚）的游戏。规则从不暗算您，唯一的变量是：<b>您每次押多少。</b></p>
+<h1>球袋赚钱实验（范撒普小球·v2.3）</h1>
+<p class="sub">v2·按范撒普《超级交易员训练法》原书的袋子（球摸出后放回）：<b style="color:#a8e063">20个赢家，摸中赢您押注的10倍</b>；<b style="color:#ffb366">70个小输家，输押注的1倍</b>；<b style="color:#ff7d7d">10个大输家，输押注的5倍</b>。八成是输家，但平均每摸一次仍赚0.8倍押注——这是正期望（长期平均每次是赚的，押得合理才会越滚越大）的游戏。规则从不暗算您，唯一的变量是：<b>您每次押多少。</b></p>
 
 <div class="panel">
 <span class="tag">本金 <b id="cash" class="money" style="font-size:18px">1000</b> 元</span>
@@ -39,7 +39,7 @@ th{color:#ffd866}
 <b>每次押本金的：</b>
 <input id="pct" type="number" value="4.5" min="0.1" max="100" step="0.1"> %
 <button class="quick" onclick="setP(1)">1%</button>
-<button class="quick" onclick="setP(2.9)">2.9%</button>
+<button class="quick" onclick="setP(2.9)">2.9%〈原书：达标概率最大〉</button>
 <button class="quick" onclick="setP(4.5)">4.5%〈凯利最优〉</button>
 <button class="quick" onclick="setP(10)">10%</button>
 <button class="quick" onclick="setP(19)">19%</button>
@@ -52,38 +52,38 @@ th{color:#ffd866}
 <button onclick="auto100()">自动连摸100次</button>
 <div class="result" id="r"></div>
 <canvas id="chart" width="720" height="300"></canvas>
-<p class="small">凯利最优=按数学算出的"本金长期涨得最快"的押注比例，这个球袋是4.5%。但它只管涨得快、不管颠簸：押4.5%仍有一成的局会在中途亏掉大半。押19%平均赚得最多——那是少数暴富的局把平均拉高的；绝大多数局破产，一般人的结局是归零（原书自己的数字：100次里只有约1次达到目标）。您可以梭哈、19%、4.5%、1%各玩一轮，对比曲线。</p>
+<p class="small">凯利最优=按数学算出的"本金长期涨得最快"的押注比例，这个球袋是4.5%。但它只管涨得快、不管颠簸：押4.5%仍有一成的局会在中途亏掉大半。押19%平均赚得最多——那是少数暴富的局把平均拉高的；绝大多数局破产，一般人的结局是归零（原书自己的数字：100次里只有约1次达到目标——原书那局=摸50次、目标=本金翻倍、中途亏35%算失败）。您可以梭哈、19%、4.5%、1%各玩一轮，对比曲线。</p>
 </div>
 
 <div class="panel">
 <b>机器已替您实测（每档跑200局·每局摸500次）：</b>
 <table>
 <tr><th>每次押本金</th><th>200局里破产几局</th><th>一般人的结局（中位数）</th></tr>
-<tr><td>100%（梭哈）</td><td>200 / 200</td><td>第一把输就归零</td></tr>
+<tr><td>100%（梭哈）</td><td>200 / 200</td><td>第一把输就归零；就算第一把赢了，后面几把内也归零</td></tr>
 <tr><td>50%</td><td>200 / 200</td><td>全部归零</td></tr>
 <tr><td>20%</td><td>200 / 200</td><td>碰到输5倍的球就归零</td></tr>
-<tr><td>10%</td><td>94 / 200</td><td>约一半人破产，剩的多数大亏</td></tr>
+<tr><td>10%</td><td>94 / 200</td><td>约55%破产；没破产的多数反而大赚（中位数约40倍）、约四分之一亏着收场——全看手气</td></tr>
 <tr><td>4.5%（凯利）</td><td>0 / 200</td><td>约4000倍，但最差一局只剩1成</td></tr>
 <tr><td>2.9%</td><td>0 / 200</td><td>约1500倍，最差一局剩3成</td></tr>
 <tr><td>1%</td><td>0 / 200</td><td>约30倍，最差一局也有2倍多</td></tr>
 </table>
-<p class="small">结论一句话：同一个正期望游戏，赚不赚钱不取决于摸球手气，取决于押多大。（破产个数是电脑实测：每档200局、各摸500把，随机种子261212——换一组随机数，破产个数会略有出入；倍数按500把的中位数）</p>
+<p class="small">结论一句话：同一个正期望游戏，赚不赚钱不取决于摸球手气，取决于押多大。（破产个数是电脑实测：每档200局、各摸500把，随机种子261212——换一组随机数会有出入，如10%档约93~130局破产；2.9%档"最差一局剩3成"是这次抽样的偏悲观数，一般也剩一半以上；倍数按500把的中位数）</p>
 </div>
 
 <div class="panel">
 <b>游戏底层（球摸出后放回，每球概率不变）：</b>
 <table>
-<tr><th>球</th><th>占比（胜率）</th><th>结果</th></tr>
-<tr><td>赢球</td><td>20个</td><td>赢您这次押注的10倍</td></tr>
-<tr><td>小输球</td><td>70个</td><td>输您这次押注的1倍</td></tr>
-<tr><td>大输球</td><td>10个</td><td>输您这次押注的5倍</td></tr>
+<tr><th>球</th><th>占比（胜率＝赢球比例）</th><th>结果</th></tr>
+<tr><td>赢球</td><td>20个＝20%</td><td>赢您这次押注的10倍</td></tr>
+<tr><td>小输球</td><td>70个＝70%</td><td>输您这次押注的1倍</td></tr>
+<tr><td>大输球</td><td>10个＝10%</td><td>输您这次押注的5倍</td></tr>
 </table>
 <p class="small">胜率=摸中赢球的比例=20%。盈亏比=平均一笔赢的钱÷平均一笔亏的钱=10÷1.5≈6.7（输的球平均输1.5倍押注：70个输1倍、10个输5倍）。胜率低、盈亏比高——靠少数大赢球赚钱。期望值=0.2×10−0.7×1−0.1×5=+0.8倍押注，平均每摸一次赚0.8倍押注。</p>
 </div>
 
 <div class="panel">
 <b>凯利公式（押多少长期涨得最快）：</b>
-<p class="small">简单公式（只有一赢一输两种结果）：f=胜率−(1−胜率)÷盈亏比。这个袋子有三种结果，要用通用式：找f使 0.2×ln(1+10f)+0.7×ln(1−f)+0.1×ln(1−5f) 最大。算出 f=4.5%（ln=自然对数）。注意：押4.5%仍有约一成的人100把中途亏掉大半；求稳可押半凯利≈2.3%。</p>
+<p class="small">简单公式（只有一赢一输两种结果）：f=胜率−(1−胜率)÷盈亏比。这个袋子有三种结果，要用通用式：找f使 0.2×ln(1+10f)+0.7×ln(1−f)+0.1×ln(1−5f) 最大。算出 f=4.5%（ln=自然对数）。押4.5%：摸500次的局里约46%中途曾亏掉一半以上、约18%曾亏掉八成以上，破产的极少（约0.4%）；求稳可押半凯利≈2.3%。另外，"平均赚得多"和"多数人赚钱"是两回事：押4.5%本金真实涨速最快，押得比它大的，平均数被少数暴富局拉高、大多数人是亏的。</p>
 </div>
 
 <div class="panel">
@@ -92,10 +92,11 @@ th{color:#ffd866}
 </div>
 
 <script>
+let timer=null;
 let cash=1000,n=0,w=0,pts=[1000];
 const cv=document.getElementById('chart'),cx=cv.getContext('2d');
 function setP(v){document.getElementById('pct').value=v;}
-function reset(){cash=1000;n=0;w=0;pts=[1000];document.getElementById('r').textContent='';drawChart();upd();}
+function reset(){stopTimer();cash=1000;n=0;w=0;pts=[1000];document.getElementById('r').textContent='';drawChart();upd();}
 function upd(){document.getElementById('cash').textContent=Math.round(cash);
 document.getElementById('n').textContent=n;
 document.getElementById('wr').textContent=n?Math.round(w/n*100)+'%':'—';}
@@ -113,7 +114,8 @@ function draw(){
     document.getElementById('r').innerHTML='<span class="lose">大输球 −'+l+' 元（输5倍押注）→ 本金 '+Math.round(cash).toLocaleString()+(cash<1?'　<b>爆仓！</b>':'')+'</span>';}
   pts.push(cash);drawChart();upd();
 }
-function auto100(){let i=0;const t=setInterval(()=>{draw();if(++i>=100||cash<1)clearInterval(t);},40);}
+function auto100(){stopTimer();let i=0;timer=setInterval(()=>{draw();if(++i>=100||cash<1)stopTimer();},40);}
+function stopTimer(){if(timer)clearInterval(timer);timer=null;}
 let logScale=true; // 对数刻度(纵轴按倍数压缩·小本金变化也能看清·YY 261110令)
 function drawChart(){
   cx.clearRect(0,0,cv.width,cv.height);
@@ -134,7 +136,7 @@ function drawChart(){
     let y=logScale?yOf(p):H-(p-mn)/((mx-mn)||1)*(H-34);i?cx.lineTo(x,y):cx.moveTo(x,y);});
   cx.stroke();
   cx.fillStyle='#8fa0b8';cx.font='12px sans-serif';
-  cx.fillText('峰值 '+Math.round(mx)+' · 现值 '+Math.round(cash)+'（起始1000·纵轴对数：越往上翻倍越快，跌到底=破产）',8,14);
+  cx.fillText('峰值 '+Math.round(mx)+' · 现值 '+Math.round(cash)+'（起始1000·纵轴对数：每往上一格＝本金×10越快，跌到底=破产）',8,14);
 }
 </script>
 </body>
