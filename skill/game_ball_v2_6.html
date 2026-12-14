@@ -52,7 +52,7 @@ th{color:#ffd866}
 <button onclick="auto100()">自动连摸100次</button>
 <div class="result" id="r"></div>
 <div style="height:auto;transition:height .3s;overflow:hidden" id="chartBox">
-<canvas id="chart" width="720" height="300" style="display:none"></canvas>
+<canvas id="chart" width="720" height="820" style="display:none"></canvas>
 </div>
 <p class="small">凯利最优=按数学算出的"本金长期涨得最快"的押注比例，这个球袋是4.5%。但它颠簸不小：押4.5%摸500次的局里，约46%中途曾亏掉一半以上。押19%平均赚得最多——那是少数暴富的局把平均拉高的；绝大多数局破产，一般人的结局是归零（原书自己的数字：100次里只有约1次达到目标——原书那局=摸50次、目标=本金翻倍、中途亏35%算失败）。您可以梭哈、19%、4.5%、1%各玩一轮，对比曲线。</p>
 </div>
@@ -129,7 +129,7 @@ function drawChart(){
   else{
     const lo0=Math.log10(Math.max(mn/1.15,1)),hi0=Math.log10(mx*1.15);
     const frac=Math.min(Math.max((hi0-lo0)/3,0.4),1); // 1个十倍区间=1/3高度·上限满高·下限0.4防过扁
-    hDraw=Math.round(300*frac);
+    hDraw=Math.round(820*frac); // 261214 YY令: 窗口高度放大到原来的2.5~3倍·取2.75(300→820)
   }
   cv.height=hDraw; cv.style.display=hDraw?'block':'none';
   if(!hDraw)return;
