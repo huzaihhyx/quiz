@@ -133,17 +133,20 @@ function drawChart(){
   }
   cv.height=hDraw; cv.style.display=hDraw?'block':'none';
   if(!hDraw)return;
-  const H=cv.height-28;
+  // 内边距动态化: 底部留白原固定28px在矮画布上吃掉近1/4; 高度越小留白越小(YY 261214令)
+  const padB=Math.max(6,Math.round(hDraw*0.08));
+  cv.style.height=hDraw+'px'; cv.height=hDraw; // style显式定高防外部拉伸
+  const H=cv.height-padB-16;
   cx.strokeStyle='#3a3f58';cx.beginPath();cx.moveTo(0,H);cx.lineTo(cv.width,H);cx.stroke();
   // 纵轴范围=数据实际区间(对数)·上下留15%余量·不再从1起画(消除大片空白·YY 261214令)
   const lo=Math.log10(Math.max(mn/1.15,1)), hi=Math.log10(mx*1.15);
   const span=(hi-lo)||1;
   const yOf=p=>{ if(p<1)return H;
-    return H-((Math.log10(Math.max(p,1))-lo)/span)*(H-Math.min(34,H*0.2)); };
+    return H-((Math.log10(Math.max(p,1))-lo)/span)*H; };
   // 十倍网格线+左侧标注(只画落在区间内的)
   cx.font='11px sans-serif';
   for(let d=Math.ceil(lo);d<=Math.floor(hi);d++){
-    const gy=H-((d-lo)/span)*(H-Math.min(34,H*0.2));
+    const gy=H-((d-lo)/span)*H;
     cx.strokeStyle='#2c3450';cx.setLineDash([3,5]);cx.beginPath();cx.moveTo(0,gy);cx.lineTo(cv.width,gy);cx.stroke();cx.setLineDash([]);
     const v=Math.pow(10,d);
     cx.fillStyle='#5a6a8a';cx.fillText(v.toLocaleString('en'),4,gy-3);
