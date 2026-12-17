@@ -358,11 +358,97 @@ gwRender();
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
 <div id="tab-std" style="display:none">
-<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read")">📖 读书线标准件</div></div>
+<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read')">📖 读书线标准件</div><div class="tab" id="tbst-data" onclick="swst('data')">⛓ 数据链路标准件</div></div>
 <div id="std-read">
 <div class="card"><h2>🧱 读书线标准件·现役清单</h2><div id="st_upd" style="color:#8fa3bf;font-size:12px">加载中…</div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>名字</th><th>版本</th><th>干嘛的</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
 </div>
+<div id="std-data" style="display:none">
+<div class="sub">数据准备四道链路 · 原始tick(逐笔行情)→1分钟→3分钟→回测发车 · 261217现役 · 大道(QQ4)维护 · 版以登记总表为准</div>
+
+<div class="grid">
+  <div class="stat"><div class="n">4道</div><div class="l">链路(原始tick到3分钟)</div></div>
+  <div class="stat"><div class="n">8道门</div><div class="l">机器拦错(错在最早那步)</div></div>
+  <div class="stat"><div class="n">7步</div><div class="l">新品种开工清单</div></div>
+  <div class="stat"><div class="n">黄金1条</div><div class="l">已全程跑通(白银待开工)</div></div>
+</div>
+
+<div class="card">
+  <h2>⛓ 四道链路是什么（一句话）</h2>
+  <p>所有品种的数据都从原始tick走同一条链生成标准数据——过八道门机器检查，过完门才准拿去训练策略或回测。黄金已从头到尾跑通一轮；以后螺纹钢、白糖、棉花等任何品种，第一步都是进这条链，不是各品种各来一套。</p>
+</div>
+
+<div class="card">
+  <h2>📦 四道链路·每道产出什么</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee">
+    <thead><tr style="color:#7fb3e8;text-align:left"><th style="padding:6px">道</th><th style="padding:6px">产出物</th><th style="padding:6px">放在哪（黄金au为例）</th></tr></thead>
+    <tbody>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">第0道 原始tick</td><td style="padding:6px;border-bottom:1px solid #22304d">逐笔原始行情 {品种}_{年}.parquet(列式存储文件)</td><td style="padding:6px;border-bottom:1px solid #22304d">15-data-lake/19_原始tick工作夹_261207/au/</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">第1道 tick缓存+尺子</td><td style="padding:6px;border-bottom:1px solid #22304d">tick缓存 + 交易日尺(哪天该有数据) + 缺日清单</td><td style="padding:6px;border-bottom:1px solid #22304d">同品种夹（尺子对官方日线·F1出）</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">第2道 1分钟</td><td style="padding:6px;border-bottom:1px solid #22304d">{品种}_1min_v3_{年}.parquet</td><td style="padding:6px;border-bottom:1px solid #22304d">15-data-lake/20_L1一分钟工作夹_261208/</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">第3道 3分钟</td><td style="padding:6px;border-bottom:1px solid #22304d">{合约}_m3_{年}.parquet（过总入口check(核验)的年份才准用）</td><td style="padding:6px;border-bottom:1px solid #22304d">同20夹</td></tr>
+    <tr><td style="padding:6px">第4道 标准总表</td><td style="padding:6px">（未做·挂账中·总手册有规划）</td><td style="padding:6px">—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🚪 八道门（错在哪一步·就在那一步被机器拦下）</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee">
+    <thead><tr style="color:#7fb3e8;text-align:left"><th style="padding:6px">门</th><th style="padding:6px">查什么（白话）</th></tr></thead>
+    <tbody>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F1 交易日尺</td><td style="padding:6px;border-bottom:1px solid #22304d">哪天该有数据·缺几天当场报（缺日进清单·账要标）</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F2 夜盘归属</td><td style="padding:6px;border-bottom:1px solid #22304d">「上一天是哪天」按真实日历数·夜盘行情归对日子</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F3 数据体检</td><td style="padding:6px;border-bottom:1px solid #22304d">交易日齐不齐·缺日如实进体检单</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F4 开跑前总检</td><td style="padding:6px;border-bottom:1px solid #22304d">所有数据块合起来必须盖满全部交易日−已登记缺日</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F5 切块单一来源</td><td style="padding:6px;border-bottom:1px solid #22304d">数据块只认母单生成·不许各算各</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F6 信号表日历序</td><td style="padding:6px;border-bottom:1px solid #22304d">夜盘排在日盘前·平仓≥开仓·抽检窗口跨夜盘</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d">F7 账对原始</td><td style="padding:6px;border-bottom:1px solid #22304d">每笔成交回原始tick(逐笔行情)核时刻与价</td></tr>
+    <tr><td style="padding:6px">F8 口径门</td><td style="padding:6px">成绩表六项+回测口径+MDD(最大回撤·逐笔口径)+总计行·缺任一拦</td></tr>
+    </tbody>
+  </table>
+  <p style="color:#8fa3bf;font-size:12px;margin-top:8px">来历实锤：旧账曾因夜盘顺序错虚增300多万利润整笔作废——F6/F7就是专治这个的。八道门件在 hhyxL/20-29-GC-engineering/28-standards/</p>
+</div>
+
+<div class="card">
+  <h2>🚗 发车件怎么接门（回测发车）</h2>
+  <p>样板=黄金 fire_重跑_v14：发车前三门连跑（缺任一门结果件=不发车）→出账三门（红旗清单清空才出总账）→F8必喂成绩表（不喂=总账不出）。别的线照手册抄三处即可。</p>
+  <p><b>接线手册（现役v02·会审+复核双过锁版）</b>：hhyxL/20-29-GC-engineering/28-standards/八门接线手册_发车件三处接门_手册_261217_v02.md</p>
+</div>
+
+<div class="card">
+  <h2>📏 规矩（已立·机器拦）</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee">
+    <tbody>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>规矩68·四道读法</b></td><td style="padding:6px;border-bottom:1px solid #22304d">逐笔回测读第1道·1分钟读第2道·3分钟信号/训练读第3道·旧表散装CSV(表格文件)禁读</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>规矩69·主力换月</b></td><td style="padding:6px;border-bottom:1px solid #22304d">谁是主力只认主力日历·换了不回头</td></tr>
+    <tr><td style="padding:6px;border-bottom:1px solid #22304d"><b>规矩70·日历序</b></td><td style="padding:6px;border-bottom:1px solid #22304d">夜盘品种新程序出厂必过日历序体检·出厂链机器拦</td></tr>
+    <tr><td style="padding:6px"><b>规矩71·回测口径</b></td><td style="padding:6px">只做主力·只持一手·费后口径</td></tr>
+    </tbody>
+  </table>
+  <p style="color:#8fa3bf;font-size:12px;margin-top:8px">总手册：数据准备_四道流水线总手册_原始tick到3分钟底座_261211（现役v05）·在 hhyxL/80-89-SJ-data/14-data-foundation/</p>
+</div>
+
+<div class="card">
+  <h2>🆕 新品种开工七步（白银/铜/螺纹钢/白糖/棉花照走）</h2>
+  <ol style="color:#c9d6ee;font-size:13px;line-height:1.9;margin-left:18px">
+    <li>步0：品种夹先建两件底账——交易日尺+缺日清单（名字按F4/F6认的格式）</li>
+    <li>装数据：原始tick→tick缓存→1分钟→3分钟（F3体检单结论=过关）</li>
+    <li>F1对尺：出该品种缺日清单</li>
+    <li>F4总检：数据块并集盖满交易日−缺日</li>
+    <li>生成信号表→F6日历序体检（含抽检行）</li>
+    <li>发车件接门发车（preflight三门全过）</li>
+    <li>出账：F7逐笔核→F8口径门→总账才出</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>🗂 源与登记（唯一权威）</h2>
+  <p>真源总表：hhyxL/50-59-ZL-governance/02-registry/登记_标准件总表.md · 一切标准件版本以它为准，页面上不写死版本号。</p>
+  <p>维护：大道（QQ4基本面·融汇军团）·261217建卡。</p>
+</div>
+</div>
+
 <div id="tab-short" style="display:none">
 <div class="sub">做空工具箱 · 一书一摊 · 点书名进各书方法页 · 261207版</div>
 <div class="tabbar"><div class="tab on" id="tbs-art" onclick="sws('art')">📕 卖空的艺术·斯泰利</div><div class="tab" id="tbs-more" onclick="sws('more')">➕ 后续新书（待读后挂入）</div></div>
@@ -511,6 +597,10 @@ function sws(t){
   if(history.replaceState) history.replaceState(null,'','#short-'+t);
 }
 function swst(t){
+  document.getElementById('std-read').style.display = t==='read'?'block':'none';
+  document.getElementById('std-data').style.display = t==='data'?'block':'none';
+  document.getElementById('tbst-read').classList.toggle('on',t==='read');
+  document.getElementById('tbst-data').classList.toggle('on',t==='data');
   if(t==='read') loadStd();
 }
 function loadStd(){
