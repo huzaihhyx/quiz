@@ -357,7 +357,7 @@ gwRender();
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
 <div id="tab-std" style="display:none">
-<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read')">📖 读书线标准件</div><div class="tab" id="tbst-data" onclick="swst('data')">⛓ 数据链路标准件</div></div>
+<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read')">📖 读书线标准件</div><div class="tab" id="tbst-data" onclick="swst('data')">⛓ 数据链路标准件</div><div class="tab" id="tbst-fac" onclick="swst('fac')">⚙️ 因子流水线标准件</div></div>
 <div id="std-read">
 <div class="card"><h2>🧱 读书线标准件·现役清单</h2><div id="st_upd" style="color:#8fa3bf;font-size:12px">加载中…</div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>名字</th><th>版本</th><th>干嘛的</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
@@ -445,6 +445,52 @@ gwRender();
   <h2>🗂 源与登记（唯一权威）</h2>
   <p>真源总表：hhyxL/50-59-ZL-governance/02-registry/登记_标准件总表.md · 一切标准件版本以它为准，页面上不写死版本号。</p>
   <p>维护：大道（QQ4基本面·融汇军团）·261217建卡。</p>
+</div>
+</div>
+
+<div id="std-fac" style="display:none">
+<div class="sub">威廉姆斯因子流水线 · 买卖公式→信号→模拟→对账→发车 五节固定模具 · 261216开工·261217黄金全线跑通 · QQ5维护 · 版以登记总表为准</div>
+
+<div class="grid">
+  <div class="stat"><div class="n">5节</div><div class="l">固定模具(换公式只改第1节)</div></div>
+  <div class="stat"><div class="n">3道门</div><div class="l">信号层安检(时间序/不看未来/持仓不叠仓)</div></div>
+  <div class="stat"><div class="n">1张成绩单</div><div class="l">黄金费后+80,770元(已出)</div></div>
+  <div class="stat"><div class="n">白银备粮中</div><div class="l">16年逐笔转标准缓存</div></div>
+</div>
+
+<div class="card">
+  <h2>📌 这是啥 · 怎么来的</h2>
+  <p><b>这是啥</b>：一套把“买卖公式”自动变成“真实成绩单”的加工线。威廉姆斯因子＝从《短线交易秘诀》(拉里·威廉姆斯)消化出的买卖时机公式，如“先缩后爆”(价格先收紧再爆发时买入)。</p>
+  <p><b>怎么来的</b>：以前每试一个新公式都从头手写程序，反复踩三类坑——夜盘时间算错、偷看未来数据、读错数据源(261214错序虚增300多万假利润全作废)。261216 YY令把它标准件化：五节固定模具，以后换公式只改第1节的信号定义一小段，后面四节原样复用，每节都有机器门拦错。</p>
+</div>
+
+<div class="card">
+  <h2>🔗 五节是哪五节(各节唯一现役件·版以登记总表为准)</h2>
+  <ol>
+    <li><b>信号生成器</b>：把行情按公式算出“哪天哪一刻买、哪一刻卖”的清单。自带三道门：日历序体检(时间顺序对不对)、不看未来门、持仓不叠仓门。</li>
+    <li><b>策略件</b>：照清单真实模拟下单——只做主力合约、每次一手、涨跌双向各试、手续费照扣。</li>
+    <li><b>简化器</b>：把模拟流水账整理成一笔一笔的明细表。</li>
+    <li><b>对账门</b>：独立审计员，只拿引擎账和逐笔账互对，对不上不出成绩只出差异清单(实跑1,979笔配对差2.93%·5%红线内过)。</li>
+    <li><b>发车件</b>：批量开工调度员——按机器胃口算同时开几路、每路限内存，防压垮机器。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>🏅 黄金首张成绩单(261217·链版全程)</h2>
+  <p>品种=黄金AU · K线=tick级TBM引擎 · 时间段=2016-01~2026-08(不含2015) · 规则=先缩后爆·多向H12档·只主力·一手·开仓后不看新信号 · 费=来回30元/笔</p>
+  <p>费后净利 <b>+80,770元</b> · 1,470笔(已平仓) · 胜率44.6% · 最大回撤MDD(逐笔·费后)32,810元 · 毛利+124,870元</p>
+  <p class="path">成绩单原件：hhyxL/80-89-SJ-data/15-data-lake/30-39品种柜/34-黄金AU/williams_line_v1/因子流水线_五节链_261216_QQ5/k车成绩单_H12_B遍_107块_261217_v01.md</p>
+</div>
+
+<div class="card">
+  <h2>🚚 白银进行时(261218)</h2>
+  <p>备粮＝白银16年逐笔成交(约2亿行·3,115个日文件)转标准缓存，全程三道自检，转完全量重读核对(抽验36件逐字节全对·全量核验进行中)。验完切40段发车跑TBM，白银成绩单随后报YY。发车通用件随后登记入库+上本页面。</p>
+</div>
+
+<div class="card">
+  <h2>🗂 源与登记(唯一权威)</h2>
+  <p>真源总表：hhyxL/50-59-ZL-governance/02-registry/登记_标准件总表.md · 一切标准件版本以它为准，页面上不写死版本号。</p>
+  <p>维护：QQ5总后勤 · 261216开工。</p>
 </div>
 </div>
 
@@ -598,8 +644,10 @@ function sws(t){
 function swst(t){
   document.getElementById('std-read').style.display = t==='read'?'block':'none';
   document.getElementById('std-data').style.display = t==='data'?'block':'none';
+  document.getElementById('std-fac').style.display = t==='fac'?'block':'none';
   document.getElementById('tbst-read').classList.toggle('on',t==='read');
   document.getElementById('tbst-data').classList.toggle('on',t==='data');
+  document.getElementById('tbst-fac').classList.toggle('on',t==='fac');
   if(t==='read') loadStd();
 }
 function loadStd(){
