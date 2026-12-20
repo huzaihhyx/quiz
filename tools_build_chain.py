@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""数据底座生成链·关键文档转网页 build 脚本
+"""因子流水线·关键文档转网页 build 脚本 v2
+v2 261221: tab改叫「因子流水线」·末步加填卡TBM回测台两件（台子说明+对账回执v04）·共9份。
 用法: python3 tools_build_chain.py
-把 hhyxL 内7份关键md转成 skill/chain/*.html 供工具箱"工作流链"tab浏览。
+把 hhyxL 内9份关键md转成 skill/chain/*.html 供工具箱"因子流水线"tab浏览。
 来源md一律不动, 只读转写。
 """
 import re, html, pathlib, sys
@@ -26,6 +27,10 @@ DOCS = [
      SRC/"14-data-foundation/聚合对齐规范_v1.md"),
     ("chain_zhang", "黄金收尾五序·进度总账 v01",
      SRC/"14-data-foundation/数据重做_黄金收尾五序_进度总账_20261208_v01.md"),
+    ("chain_m1", "末步·填卡TBM回测台说明（白银M1示范·怎么用）",
+     SRC/"15-data-lake/30-39品种柜/33-白银AG/williams_line_v1/M1波动率突破_白银1分钟_TBM对账_261220_QQ4/README.md"),
+    ("chain_huizhi", "末步·填卡TBM回测验证成绩单（对账回执v04·白银M1）",
+     SRC/"15-data-lake/30-39品种柜/33-白银AG/williams_line_v1/M1波动率突破_白银1分钟_TBM对账_261220_QQ4/M1波动率突破_白银1分钟_对账回执_261220_v04.md"),
 ]
 
 CSS = """*{margin:0;padding:0;box-sizing:border-box}
@@ -52,10 +57,10 @@ hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
 TPL = """<!DOCTYPE html>
 <html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>{title}</title><style>{css}</style></head><body>
-<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·工作流链</a></div>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·因子流水线</a></div>
 {body}
 <div class="path">源文件: {src}</div>
-<div class="path" style="margin-top:4px">由数据底座生成链 build 脚本自动转写 · {stamp} · 大道</div>
+<div class="path" style="margin-top:4px">由因子流水线 build 脚本自动转写 · {stamp} · 大道</div>
 </body></html>"""
 
 

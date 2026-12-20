@@ -37,7 +37,7 @@ li{margin:4px 0;line-height:1.6}
 </head>
 <body>
 <h1>📊 给我工具箱</h1>
-<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 工具箱</div><div class="tab" id="tb-guwen" onclick="sw('guwen')">🧠 顾问团</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 工作流链</div><div class="tab" id="tb-game" onclick="sw('game')">🎮 游戏</div></div>
+<div class="tabbar"><div class="tab on" id="tb-tool" onclick="sw('tool')">🧰 工具箱</div><div class="tab" id="tb-guwen" onclick="sw('guwen')">🧠 顾问团</div><div class="tab" id="tb-tijian" onclick="sw('tijian')">🩺 A股体检</div><div class="tab" id="tb-yaocai" onclick="sw('yaocai')">🚀 耀才推进</div><div class="tab" id="tb-skill" onclick="sw('skill')">🛠 qq5技能库</div><div class="tab" id="tb-books" onclick="sw('books')">📚 读书</div><div class="tab" id="tb-std" onclick="sw('std')">🧱 标准件</div><div class="tab" id="tb-short" onclick="sw('short')">🐻 做空工具箱</div><div class="tab" id="tb-chain" onclick="sw('chain')">⛓ 因子流水线</div><div class="tab" id="tb-game" onclick="sw('game')">🎮 游戏</div></div>
 <div id="tab-tool">
 
 <div class="grid">
@@ -554,7 +554,7 @@ gwRender();
 </div>
 
 <div id="tab-chain" style="display:none">
-<div class="sub">数据底座生成链 · 原始tick→回测用数 · 黄金au先行 · 261209版</div>
+<div class="sub">因子流水线 · 数据底座八环 → 末步填卡TBM回测验证 · 261221版</div>
 
 <div class="grid">
   <div class="stat"><div class="n">8</div><div class="l">环·从tick到可用数</div></div>
@@ -581,6 +581,16 @@ gwRender();
 </div>
 
 <div class="card">
+  <h2>✅ 末步·填卡TBM回测验证（261220·白银M1示范已做成）</h2>
+  <p>因子流水线最后一步：把因子/方法卡装进「填卡TBM回测台」，用TBM逐笔回测（一笔一笔对着原始成交记录算账）验证真本事。台子三件全过出厂检验链（机器体检＋隔会话独立评委＋机签发证）并已登标准件总表：策略件v03（进场积木·证5a571022）·发车件v03（发车入口·证dade5f31）·拼账件v02（拼账出成绩·证ffe5cbfd）。</p>
+  <ul>
+    <li><a href="chain/chain_m1.html">台子说明·怎么填卡怎么发车（白银M1示范）</a></li>
+    <li><a href="chain/chain_huizhi.html">示范成绩单·对账回执v04（白银1分钟M1四卡·验收11条全过）</a></li>
+  </ul>
+  <p>召唤法：跟我说用哪张卡跑什么——换招只需加一块进场积木＋填卡。</p>
+</div>
+
+<div class="card">
   <h2>🏗 产物三层（越往右越能用）</h2>
   <p>1️⃣ <b>tick源层</b>（19夹·每年1个parquet） → 2️⃣ <b>1分钟层</b>（20夹·逐合约×逐年·带出生证） → 3️⃣ <b>3分钟层</b>（20夹·16年322件） → 4️⃣ <b>特征大表</b>（下一步探讨） → 5️⃣ <b>回测/训练用数</b></p>
   <details><summary>全不全·普查结论（261209）</summary>
@@ -603,9 +613,11 @@ gwRender();
     <li><a href="chain/chain_duipai.html">第3道·三分钟对拍通达信 报告 v03</a>（您供数据2026-07-24起·Au2612）</li>
     <li><a href="chain/chain_pucha.html">全历史完整性普查 报告 v01</a>（2011-2026·261209）</li>
     <li><a href="chain/chain_zhang.html">黄金收尾五序·进度总账 v01</a></li>
+    <li><a href="chain/chain_m1.html">末步·填卡TBM回测台说明（白银M1示范·怎么用）</a></li>
+    <li><a href="chain/chain_huizhi.html">末步·填卡TBM回测验证成绩单（对账回执v04·白银M1）</a></li>
   </ul>
   <details><summary>各件在机器上的绝对路径</summary>
-    <p class="path">原料仓 /mnt/hdd/data/期货tick<br>tick源层 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/19_原始tick工作夹_261207<br>1分钟+3分钟产物 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/20_L1一分钟工作夹_261208<br>七份关键文档 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/<br>标准件代码仓 /root/.openclaw/workspace/hhyxL/20-29-GC-engineering/28-standards/<br>登记两本账 /root/.openclaw/workspace/hhyxL/50-59-ZL-governance/02-registry/</p>
+    <p class="path">原料仓 /mnt/hdd/data/期货tick<br>tick源层 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/19_原始tick工作夹_261207<br>1分钟+3分钟产物 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/20_L1一分钟工作夹_261208<br>七份关键文档 /root/.openclaw/workspace/hhyxL/80-89-SJ-data/14-data-foundation/<br>填卡TBM回测台（白银M1示范） /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/30-39品种柜/33-白银AG/williams_line_v1/M1波动率突破_白银1分钟_TBM对账_261220_QQ4<br>标准件代码仓 /root/.openclaw/workspace/hhyxL/20-29-GC-engineering/28-standards/<br>登记两本账 /root/.openclaw/workspace/hhyxL/50-59-ZL-governance/02-registry/</p>
   </details>
 </div>
 </div>

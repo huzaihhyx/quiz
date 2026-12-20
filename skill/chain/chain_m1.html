@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>末步·填卡TBM回测台说明（白银M1示范·怎么用）</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1420;color:#e8ecf3;padding:16px;max-width:860px;margin:0 auto}
+a{color:#7fb8ff}
+h1{font-size:20px;margin:8px 0 12px;color:#fff}
+h2{font-size:17px;margin:16px 0 8px;color:#ffd866}
+h3{font-size:15px;margin:12px 0 6px;color:#7fb8ff}
+h4{font-size:14px;margin:10px 0 6px;color:#a8c6e8}
+p{font-size:13.5px;line-height:1.75;color:#c3cede;margin:6px 0}
+li{font-size:13.5px;line-height:1.7;color:#c3cede;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;color:#c9d6ee;margin:8px 0;display:block;overflow-x:auto}
+th{background:#1a2332;color:#7fb3e8;text-align:left;padding:6px 8px;border:1px solid #2a3a55;white-space:nowrap}
+td{padding:6px 8px;border:1px solid #22304d;vertical-align:top}
+blockquote{background:#141c2b;border-left:3px solid #3a6aa5;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a9bdd9;font-size:13px}
+code{background:#0d1117;border:1px solid #30363d;border-radius:5px;padding:1px 5px;font-family:Menlo,monospace;font-size:12px;color:#7ee787}
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+pre code{border:none;padding:0;white-space:pre}
+hr{border:none;border-top:1px solid #2a3a55;margin:12px 0}
+.path{color:#5a6b85;font-size:11px;word-break:break-all}
+.top{margin-bottom:12px}
+</style></head><body>
+<div class="top"><a href="../index.html#chain">← 返回 Skill工具箱·因子流水线</a></div>
+<h1>M1波动率突破（三日鹰爪）白银·逐笔回测对账 QQ4（261220建夹）</h1>
+<p>状态: 已定版·回执v04更正版现役（261220 13:30 YY语音令：2-2按对照表改正后算·验收11条全过=做成·定版回执=回执v03；261220 15:12 YY令a→QQ5简化器v03改根重出对照表·QQ4逐笔逐根核全过→回执升v04更正版：更正20180124一笔出场价3840→3838＋补末日换月1笔·每笔差29.53/29.66/25.13/29.77元·验收11条仍11/11·结论不变；旧状态=在做·任务书v04定版·YY 261219 21:34令开工）干什么: 用TBM逐笔引擎把白银波动率突破（三日鹰爪）跑4组（做多/做空 x 当天收盘平/第二天开盘平），对账简化器（1分钟K线）的账。任务书（定版）:/root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/30-39品种柜/33-白银AG/williams_line_v1/M1波动率突破_白银1分钟_首跑_261219_QQ5/任务书_QQ4_M1白银TBM回测对账_261219_v04.md</p>
+<table><tr><th>目录/文件</th><th>是什么</th></tr><tr><td>脚本/线表_M1三日鹰爪_白银_261220_v01.py</td><td>第1步·线表生成件（每个交易日的开盘价/R/买线/卖线·与简化器同源同算法）</td></tr><tr><td>线表/</td><td>线表产物：parquet（2014起全量）+ csv（2016起）+ 体检txt</td></tr><tr><td>脚本/第2节_策略件M1三日鹰爪_261220_v01.py</td><td>第2步·进场积木（TBM策略件·只做进场+止损止盈+到点出场·参数全从方法卡读）</td></tr><tr><td>方法卡/</td><td>4张方法卡（JSON·填空不写代码）：01多当天收盘/02多第二天开盘/03空当天收盘/04空第二天开盘</td></tr><tr><td>试验卡/</td><td>验收3-3用：01_多_当天收盘_止盈2倍（只把止盈3倍改2倍·不改代码跑1组）</td></tr><tr><td>脚本/生成_发车件M1方法卡版_261220_v01.py</td><td>从发车件AG链版v10逐字承+定点改14处=生成下面这件（可审计）</td></tr><tr><td>脚本/发车件M1方法卡版_261220_v01.py</td><td>一条命令的入口（读卡→切块→体检门→引擎跑→拼账→出账体检）</td></tr><tr><td>结果/</td><td>每组一个夹 results_M1_方向_A_卡名/（每块拼好的自记账 strategy_self_trades.csv）</td></tr><tr><td>发车记录.md</td><td>每次发车追加（定档行/路数/利用率回执）</td></tr><tr><td>测试器/</td><td>策略件专项测试器与结果</td></tr><tr><td>脚本/第2节_策略件M1三日鹰爪_261220_v02.py</td><td>第2步·进场积木（全量v02三车用的就是它·md5 bfe7a18b·现役已让给v03）</td></tr><tr><td>脚本/第2节_策略件M1三日鹰爪_261220_v03.py</td><td>第2步·进场积木现役版（v02承+终检官FAIL清零·账面零变化·指纹md5 5a57102284·出厂证在档）</td></tr><tr><td>脚本/生成_发车件M1方法卡版_261220_v02.py</td><td>从发车件AG链版v10逐字承+定点改=生成下面这件（可审计）</td></tr><tr><td>脚本/发车件M1方法卡版_261220_v02.py</td><td>一条命令的入口（全量v02三车用它·md5 80e4f0bf·现役已让给v03）</td></tr><tr><td>脚本/发车件M1方法卡版_261220_v03.py</td><td>一条命令的入口现役版（v02承+终检官FAIL清零·账面零变化·指纹md5 dade5f31f3·出厂证在档·今后发车用它）</td></tr><tr><td>脚本/M1拼账与成绩_261220_v02.py</td><td>拼账件现役版（逐笔账四张+成绩·md5 ffe5cbfd）</td></tr><tr><td>脚本/M1对账简化器_261220_v01.py</td><td>对账件（逐笔账 对 简化器对照表·三条线：笔数差≤5%·摊每笔≤30元·差异说得清）</td></tr><tr><td>脚本/核_*.py</td><td>各道核件（不看未来重算线/逐笔独立复算/夜盘日历序抽检/成绩表铁律8/对照表修正核/对照表改正后对账正式v01·v02/验收11条汇总v01~v03/QQ5简化器v03四表逐根核v01/出回执与消息v01~v04；现役=对账正式v02＋验收汇总v03＋逐根核v01＋出回执v04）</td></tr><tr><td>全量日志/</td><td>正式产物：拼账v02/·对账v02/（原对照表的结果·留档）·对账v03_改正后_261220/（QQ4顶班改正表·回执v03用·留档）·对账v04_QQ5简化器v03_261220/（对照表=QQ5简化器v03改根后重出·现役口径·内含逐根核结果）·验收11条_261220_v03/（11条全过·现役）·验收11条_261220_v02/（留档）·独立复算v02_全量/·指纹与三车日志</td></tr><tr><td>试跑日志/</td><td>预跑与试跑产物（对账v02_改正预跑_261220 等·留档）</td></tr><tr><td>M1波动率突破_白银1分钟_对账回执_261220_v03.md</td><td>定版回执v03（2-2按对照表改正后算·YY 13:30令·验收11条全过=做成·用的是QQ4顶班改正表）；回执v01（11:27首报）v02（更正一处数+请YY定2-2）留档不动</td></tr><tr><td>M1波动率突破_白银1分钟_对账回执_261220_v04.md</td><td>更正版回执=现役（261220 15:12 YY令a后对照表换成QQ5简化器v03重出的四张：更正20180124空止损一笔出场价3840→3838（QQ4顶班改正件挑错出场根·QQ5对）＋补末日20260831换月当日收前平1笔；每笔差29.53/29.66/25.13/29.77元·笔数差1.7/1.7/2.4/2.4%·验收11条11/11全过=做成·结论不变·md5 883971b5·生成件=脚本/核_出回执与消息_261220_v04.py md5 36de4df5）</td></tr><tr><td>M1波动率突破白银1分钟_QQ5简化器_配合单_261220_v01.md</td><td>配合单（YY 261220 15:12令a·请QQ5把简化器止损止盈成交价取法改根并重出「不留」四张表·15:19已发QQ5·QQ5已出简化器v03改根并重出四张表·QQ4逐笔逐根核全过·办结·见回执v04§〇）</td></tr></table>
+<p>骨架（不改）: 引擎 canary_tbm/worker_au_v4.py · 发车件母本 发车件AG链版_261219_v10.py · 策略件参照 第2节_策略件AG链版_261219_v04.py · 拼账/成绩 成绩汇总_五节链AG按块结果_261219_v01.py（跑前指纹见 hhyxL/tmp/QQ4_白银线_261219/体检_发车前_M1_261219/骨架指纹_跑前_261219.json）</p>
+<h2>怎么用（怎么填卡 · 怎么发车 · 去哪看账）（261220 17:1x补·任务书之B第4样「一页说明」）</h2>
+<p>一、怎么填卡: 方法卡=一个填空的小文件(方法卡/ 夹·文件名=序号_方向_到点出场)。卡上14项(照 方法卡/01_多_当天收盘.json): 方法／品种／合约口径(主力)／方向(多或空)／到点出场(当天收盘或第二天开盘)／时间段起／时间段止／成本每笔元(白银31)／买线倍数／卖线倍数／止损倍数／止盈倍数／止盈后当日再进(留或不留)／止损后当日再进。只改出场方式或数字=复制一张卡改几项·卡里不写代码(试验卡/试验卡_…止盈2倍 就是这么来的·一条命令跑出账237笔)；换一种进场写法=另加一块进场积木(策略件)+一张卡·其余不动。二、怎么发车: 照 脚本/发车命令_全量v02_4卡x179块_261220_v02.sh 复制一份改三处(UNIT 单元名／LOG 日志名／--res 结果后缀；只跑点名的卡加 --cards 卡名1,卡名2；只跑点名的块加 --segs 块名前缀) → 发车前按铁律53现算路数和硬顶(定档行) → systemd-run 到公共区带硬顶(网关独占核0/1/80/81不碰) → 每次发车在 发车记录.md 追加一行。一趟全量=4张卡×179块=716个任务(261220 全量v02 实跑)。三、去哪看账: 每组逐笔账=结果/results_M1_方向_A--结果后缀_卡名/(各块夹·自记账 strategy_self_trades.csv)；四组合起来的账和成绩表=全量日志/拼账v02/(成绩_各组_261220.csv＋四组 csv＋拼账与成绩_回执_261220.txt)；对账=全量日志/对账v04_QQ5简化器v03_261220/；验收=全量日志/验收11条_261220_v03/验收11条_总表.txt；总回执=M1波动率突破_白银1分钟_对账回执_261220_v04.md。</p>
+<h2>上户口（出厂证·261220 20:33齐·YY 20:04定名「填卡TBM回测台」+批开工）</h2>
+<p>三件主代码全过出厂检验链（编译冒烟→终检官→自测样例→隔会话独立评委→签证→登记），证已签、总表与落盘台账已记（台账按名可查8行）：</p>
+<ul><li>策略件 v03（第2步·进场积木）——证指纹 5a57102284（评委沙盒双版对跑逐字节一致·账面零变化）</li><li>发车件 v03（一条命令入口·今后发车用它）——证指纹 dade5f31f3</li><li>拼账件 v02（四张逐笔账+成绩）——证指纹 ffe5cbfddc（全量v02四卡账=回执v04由它产出）</li></ul>
+<p>出厂链自测样例5件已登记入库（28-standards/出厂链_样例/）：v02三件证 1b93a49a/ae8edd87/92383c74，v03改版配两件证 3fcf3b7f/65ba17c7。总表位置：/root/.openclaw/workspace/hhyxL/50-59-ZL-governance/02-registry/登记_标准件总表.md（1768~1778行·按「填卡TBM回测台」可查）。挂账：发车件三处车志/定档行/发车记录里件名戳仍写v02（承v02逐字）→随下次改版（v04）一并改。</p>
+<div class="path">源文件: /root/.openclaw/workspace/hhyxL/80-89-SJ-data/15-data-lake/30-39品种柜/33-白银AG/williams_line_v1/M1波动率突破_白银1分钟_TBM对账_261220_QQ4/README.md</div>
+<div class="path" style="margin-top:4px">由因子流水线 build 脚本自动转写 · 2026-12-21 06:31 · 大道</div>
+</body></html>
