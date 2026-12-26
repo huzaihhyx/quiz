@@ -357,7 +357,7 @@ gwRender();
 <div style="color:#5a6b85;font-size:11px;margin-top:10px">数据由大道读书线维护推送 · 页面每分钟自动拉最新 · 口径：<span id="bk-note"></span></div>
 </div>
 <div id="tab-std" style="display:none">
-<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read')">📖 读书线标准件</div><div class="tab" id="tbst-data" onclick="swst('data')">⛓ 数据链路标准件</div><div class="tab" id="tbst-fac" onclick="swst('fac')">⚙️ 因子流水线标准件</div></div>
+<div class="tabbar"><div class="tab on" id="tbst-read" onclick="swst('read')">📖 读书线标准件</div><div class="tab" id="tbst-data" onclick="swst('data')">⛓ 数据链路标准件</div><div class="tab" id="tbst-fac" onclick="swst('fac')">⚙️ 因子流水线标准件</div><div class="tab" id="tbst-fdpt" onclick="swst('fdpt')">🤖 FDPT因子工厂标准件</div></div>
 <div id="std-read">
 <div class="card"><h2>🧱 读书线标准件·现役清单</h2><div id="st_upd" style="color:#8fa3bf;font-size:12px">加载中…</div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;color:#c9d6ee"><thead><tr style="color:#7fb3e8;text-align:left"><th>名字</th><th>版本</th><th>干嘛的</th></tr></thead><tbody id="st_body"></tbody></table></div></div>
@@ -484,14 +484,6 @@ gwRender();
 </div>
 
 <div class="card">
-  <h2>🤖 FDPT因子工厂·AlphaGPT改造(261222开工·QQ1维护)</h2>
-  <p><b>这是啥</b>：把开源项目AlphaGPT改造成期货版——一个小型语言模型从零学习把数学算子拼成买卖公式，自己试错自己进化，回测成绩当适应度。改造点：原料6样→29样(加开高低收/量/持仓变化/日历类)、回测内核换期货口径(一仓·下一根开盘成交·一来回扣31元)、训练段2014~2020封存段2021起。</p>
-  <p><b>战绩</b>：机器自拼v01白银300步=过拟合判负(训练段+13.8万·封存段-14.2万)→转向「名家方法」：从书里抄成型打法(W04出击日/E02周MACD/E11缩量回调)逐笔回测。九车(3品种×3方法)定版=738笔·费后净约16.4万·体检111段110段零红。</p>
-  <p><b>成色检验</b>：参数敏感极钝感(9套参数成绩±2%内)·伪α 0.51过线·蒙特卡罗1000次出数·DSR 0.9988≈不打折·PBO 0.66偏高但只5套参数功效弱。</p>
-  <p>详细全记录：<b>汇总文章_因子工厂FDPT从AlphaGPT到九车定版_261222至261225_261226_v01.md</b>(登记总表在册·md5 2af6560b)·路径 hhyxL/30-39-TY-research/因子工厂_AlphaGPT改造_261222/</p>
-</div>
-
-<div class="card">
   <h2>🚚 白银进行时(261218)</h2>
   <p>备粮＝白银16年逐笔成交(约2亿行·3,115个日文件)转标准缓存，全程三道自检，转完全量重读核对(抽验36件逐字节全对·全量核验进行中)。验完切40段发车跑TBM，白银成绩单随后报YY。发车通用件随后登记入库+上本页面。</p>
 </div>
@@ -555,7 +547,45 @@ gwRender();
 </div>
 <div id="shs-more" style="display:none">
 <div class="card"><h2>📚 书架（做空线已读十本）</h2>
-  <p>已精读完十本：大空头·刘易斯 / 史上最伟大的交易·祖克曼 / 做空最危险的交易 / 卖空的艺术·斯泰利 / 如何在卖空中获利 / 一本书读懂卖空交易 / 以交易为生2·埃尔德 / 大熊市·罗斯查尔德 / 对冲基金奇才·施瓦格 / 富可敌国·马拉比。</p>
+  <p>已精读完十本：大空头·刘易斯 / 史上最伟大的交易·祖克曼 / 做空最危险的交易 / 卖空的艺术·斯泰利 / 如何在卖空中获利 / 一本书读懂卖空
+<div id="std-fdpt" style="display:none">
+<div class="sub">FDPT因子工厂 · AlphaGPT改造为期货版 · 机器自拼失败→转向名家方法九车定版 · 261222开工 · QQ1维护 · 版以登记总表为准</div>
+
+<div class="grid">
+  <div class="stat"><div class="n">29样</div><div class="l">期货版原料(原版6样)</div></div>
+  <div class="stat"><div class="n">9车</div><div class="l">3品种×3名家方法逐笔回测</div></div>
+  <div class="stat"><div class="n">738笔</div><div class="l">定版交易数(费后)</div></div>
+  <div class="stat"><div class="n">+16.4万</div><div class="l">费后净利(白银/橡胶/国债)</div></div>
+</div>
+
+<div class="card">
+  <h2>📌 这是啥 · 怎么来的</h2>
+  <p><b>这是啥</b>：把开源项目AlphaGPT改造成期货版——一个小型语言模型从零学习把数学算子拼成买卖公式，自己试错自己进化，回测成绩当适应度。改造点：原料6样→29样(加开高低收/量/持仓变化/日历类)、回测内核换期货口径(一仓·下一根开盘成交·一来回扣31元)、训练段2014~2020封存段2021起。</p>
+  <p><b>怎么来的</b>：261222 YY令从AlphaGPT代码入手。第一轮机器自拼(白银3分钟300步)过拟合判负(训练段+13.8万·封存段-14.2万)→转向「名家方法」：从书里抄成型打法(W04出击日/E02周MACD/E11缩量回调)逐笔回测。</p>
+</div>
+
+<div class="card">
+  <h2>🏅 九车定版成绩(261225·费后)</h2>
+  <p>品种=白银AG/橡胶RU/国债TL(主力连续) · 周期=日K · 方法=W04出击日/E02周MACD回调买/E11回调缩量买 · 规则=只主力·一手·开仓后不看新信号 · 费=白银31元/笔·国债橡胶按各品种定版口径</p>
+  <p>合计 <b>738笔 · 费后净利约+164,000元</b> · 体检v04 111段110段零红 · 数据段与封存段双向验过</p>
+  <p class="path">定版总表：hhyxL/tmp/因子工厂数据_261222/九车定版总表_名家三方法三品种_261225_v03.md</p>
+</div>
+
+<div class="card">
+  <h2>🔍 成色检验(261225收尾)</h2>
+  <p><b>参数敏感</b>：极钝感——9套参数买卖线4套与定版逐字同·止损止盈4套净利5.03万~5.26万(±2%内)，打法不靠调参凑数。</p>
+  <p><b>伪α(打假概率)</b>：0.51过线；<b>蒙特卡罗</b>：1000次打乱出数；<b>DSR(打折夏普)</b>：0.9988≈不打折——最佳套止损0.7年化夏普2.53经多重检验仍稳。</p>
+  <p><b>PBO(过拟合概率)</b>：0.66偏高但仅5套参数·249交易日·指标功效弱，扩网格到20套以上为可选加深项。</p>
+</div>
+
+<div class="card">
+  <h2>🗂 源与登记(唯一权威)</h2>
+  <p>详细全记录：<b>汇总文章_因子工厂FDPT从AlphaGPT到九车定版_261222至261225_261226_v01.md</b>(登记总表在册·md5 2af6560b)</p>
+  <p class="path">hhyxL/30-39-TY-research/因子工厂_AlphaGPT改造_261222/汇总文章_因子工厂FDPT从AlphaGPT到九车定版_261222至261225_261226_v01.md</p>
+  <p>维护：QQ1大道 · 261222开工。</p>
+</div>
+</div>
+交易 / 以交易为生2·埃尔德 / 大熊市·罗斯查尔德 / 对冲基金奇才·施瓦格 / 富可敌国·马拉比。</p>
   <p>每本读完蒸馏出可机器跑的方法后，会在上面书名栏各挂一摊（同《卖空的艺术》格式：支柱→漏斗→样本验证→全市场扫描）。</p>
   <p style="color:#5a6b85;font-size:11px">十本精读总结已落档：hhyxL/30-39-TY-research/35-投研/做空十本_逐本精读总结_261207/</p></div>
 </div>
@@ -666,9 +696,11 @@ function swst(t){
   document.getElementById('std-read').style.display = t==='read'?'block':'none';
   document.getElementById('std-data').style.display = t==='data'?'block':'none';
   document.getElementById('std-fac').style.display = t==='fac'?'block':'none';
+  document.getElementById('std-fdpt').style.display = t==='fdpt'?'block':'none';
   document.getElementById('tbst-read').classList.toggle('on',t==='read');
   document.getElementById('tbst-data').classList.toggle('on',t==='data');
   document.getElementById('tbst-fac').classList.toggle('on',t==='fac');
+  document.getElementById('tbst-fdpt').classList.toggle('on',t==='fdpt');
   if(t==='read') loadStd();
 }
 function loadStd(){
